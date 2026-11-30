@@ -325,7 +325,9 @@ section.s{border-top-color:color-mix(in srgb,var(--rule2) 60%,transparent)}
 .env-controls span{color:var(--ink3);padding:0 8px}
 .env-controls a,.env-controls button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink2);font:inherit;cursor:pointer}
 .env-controls a[aria-current]{background:var(--ink);color:var(--bg)}
-@media (max-width:760px){.env-controls.wide{left:10px;right:10px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap}.env-controls>*{flex:none}.env-controls span{display:none}footer.site{padding-bottom:84px}.env-hero .opening-text{padding-bottom:84px}}
+@media (max-width:760px){.env-controls.wide{left:10px;right:10px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap}.env-controls>*{flex:none}.env-controls span{display:none}}
+footer.site .env-pause{min-height:44px;min-width:44px;padding:0;border:0;background:none;color:var(--ink3);cursor:pointer;text-align:left}
+footer.site .env-pause:hover{color:var(--ink)}
 @media print{.env,.env-controls{display:none}}
 
 /* KURO: ink, carbon, platinum, washi, and venom used sparingly. Light is ink on paper, not an inversion. */

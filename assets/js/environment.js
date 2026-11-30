@@ -414,9 +414,12 @@
     }
     if (name !== 'none' && !reduce.matches) {
       var button = document.createElement('button'); button.type = 'button'; button.className = 'env-pause';
-      var show = function () { button.textContent = paused ? 'Play' : 'Pause'; button.setAttribute('aria-pressed', String(paused)); button.setAttribute('aria-label', paused ? 'Play the background motion' : 'Pause the background motion'); };
+      var show = function () { button.textContent = comparing ? (paused ? 'Play' : 'Pause') : (paused ? 'Play motion' : 'Pause motion'); button.setAttribute('aria-pressed', String(paused)); button.setAttribute('aria-label', paused ? 'Play the background motion' : 'Pause the background motion'); };
       button.addEventListener('click', function () { paused = !paused; store('env-paused', paused ? '1' : '0'); show(); wake(); });
-      show(); bar.appendChild(button);
+      show();
+      // Motion can always be stopped. Outside private comparison the control sits quietly in the footer, over nothing.
+      var foot = !comparing && document.querySelector('footer.site .wrap');
+      if (foot) { button.className += ' mono'; foot.appendChild(button); } else bar.appendChild(button);
     }
     if (bar.childNodes.length) document.body.appendChild(bar);
   }
