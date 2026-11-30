@@ -333,10 +333,8 @@ footer.site .env-pause:hover{color:var(--ink)}
 /* KURO: ink, carbon, platinum, washi, and venom used sparingly. Light is ink on paper, not an inversion. */
 :root[data-env]{--bg:#e9e4d6;--bg2:#ded8c8;--ink:#080909;--ink2:#252927;--ink3:#474b47;--rule:#cdc6b4;--rule2:#a9a390;--cobalt:#3c5600;--cobalt-soft:rgba(60,86,0,.28);--env-a:#5f8a00}
 :root[data-env][data-theme="dark"]{--bg:#080909;--bg2:#101211;--ink:#e9e4d6;--ink2:#cfccc1;--ink3:#9fa29c;--rule:#1d201f;--rule2:#363b39;--cobalt:#b4f000;--cobalt-soft:rgba(180,240,0,.30);--env-a:#b4f000}
-/* editorial: one decisive headline, set off-centre, with room around it */
-.env-hero .opening-text h1{font-size:clamp(44px,min(6.6vw,9.5vh),112px);line-height:.98;letter-spacing:-.035em;max-width:9.2em;font-weight:200}
-.env-hero .opening-text .dek{margin-left:min(14vw,220px);max-width:22em}
-.env-hero .kicker{writing-mode:vertical-rl;position:absolute;right:max(14px,var(--gut));top:96px;gap:14px}
-.env-hero .kicker i{width:1px;height:46px}
+/* editorial: one decisive headline, wide, with label and introduction on the same left edge */
+.env-hero .opening-text h1{font-size:clamp(44px,min(6vw,9.6vh),116px);line-height:1;letter-spacing:-.033em;max-width:12.2em;font-weight:200}
+.env-hero .opening-text .dek{max-width:31em}
 .env-hero{position:relative}
-@media (max-width:760px){.env-hero .opening-text h1{font-size:clamp(42px,12.4vw,64px)}.env-hero .opening-text .dek{margin-left:12vw}.env-hero .kicker{writing-mode:horizontal-tb;position:static}.env-hero .kicker i{width:26px;height:1px}}
+@media (max-width:760px){.env-hero .opening-text h1{font-size:clamp(42px,12.4vw,64px)}}
