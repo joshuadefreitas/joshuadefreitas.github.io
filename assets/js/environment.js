@@ -403,7 +403,7 @@
   function moved() { rects = null; wake(); }
 
   function controls() {
-    var bar = document.createElement('aside'); bar.className = 'env-controls mono'; bar.setAttribute('aria-label', 'Background controls');
+    var bar = document.createElement('aside'); bar.className = 'env-controls mono' + (comparing ? ' wide' : ''); bar.setAttribute('aria-label', 'Background controls');
     if (comparing) {
       var label = document.createElement('span'); label.textContent = 'Preview'; bar.appendChild(label);
       ['journey'].concat(Object.keys(NAMES), 'none').forEach(function (key) {

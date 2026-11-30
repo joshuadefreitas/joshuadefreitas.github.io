@@ -95,6 +95,13 @@ section.s{padding:clamp(52px,7.5vw,104px) 0;border-top:1px solid var(--rule)}
 .post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(14px,3vw,36px);padding:26px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .post h3,.post h2{font:300 clamp(26px,3vw,40px)/1.08 var(--serif);letter-spacing:-.02em;margin-bottom:8px}
 .post p{font:400 19px/1.5 var(--serif);color:var(--ink2);max-width:36em}
+.lab{margin-top:clamp(34px,4vw,54px)}
+.lab h3{margin:0;font-weight:400;color:var(--ink3)}
+.lab>p{font:350 var(--t1)/1.35 var(--serif);max-width:28em;margin:10px 0 22px;text-wrap:balance}
+.lab dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(14px,3vw,40px);margin:0 0 6px;border-top:1px solid var(--rule);padding-top:16px}
+.lab dt{margin-bottom:6px;color:var(--ink)}
+.lab dd{margin:0;font:400 15px/1.5 var(--sans);color:var(--ink2)}
+@media (max-width:760px){.lab dl{grid-template-columns:1fr}}
 .prose p{font:350 var(--t1)/1.4 var(--serif);letter-spacing:-.008em;max-width:29em;margin-bottom:22px;text-wrap:pretty}
 .prose p.small{font-size:19px;color:var(--ink2)}.more{display:inline-block;padding:14px 0;min-height:44px}
 .links{display:flex;gap:10px 26px;flex-wrap:wrap}
@@ -318,7 +325,7 @@ section.s{border-top-color:color-mix(in srgb,var(--rule2) 60%,transparent)}
 .env-controls span{color:var(--ink3);padding:0 8px}
 .env-controls a,.env-controls button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink2);font:inherit;cursor:pointer}
 .env-controls a[aria-current]{background:var(--ink);color:var(--bg)}
-@media (max-width:760px){.env-controls{left:10px;right:10px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap}.env-controls>*{flex:none}.env-controls span{display:none}footer.site{padding-bottom:84px}.env-hero .opening-text{padding-bottom:84px}}
+@media (max-width:760px){.env-controls.wide{left:10px;right:10px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap}.env-controls>*{flex:none}.env-controls span{display:none}footer.site{padding-bottom:84px}.env-hero .opening-text{padding-bottom:84px}}
 @media print{.env,.env-controls{display:none}}
 
 /* KURO: ink, carbon, platinum, washi, and venom used sparingly. Light is ink on paper, not an inversion. */

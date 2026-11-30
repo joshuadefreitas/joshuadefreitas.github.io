@@ -226,7 +226,7 @@
     {
       "id": "infra",
       "title": "Infrastructure & systems",
-      "lede": "Linux and macOS machines working together, with everything in Git.",
+      "lede": "Three computers at home, Linux and macOS, working together, with everything in Git.",
       "tools": [
         {
           "name": "Linux",
