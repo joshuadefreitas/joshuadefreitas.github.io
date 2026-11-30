@@ -9,7 +9,7 @@ import { parseHTML, textContent } from "./lib/html.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const origin = "https://joshuadefreitas.github.io";
-const pages = ["/", "/software/", "/software/workbench/", "/software/trace-npm/", "/software/agent-runs/", "/software/numerical-parity/", "/software/point-in-time/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/"];
+const pages = ["/", "/software/", "/software/workbench/", "/software/trace-npm/", "/software/agent-runs/", "/software/numerical-parity/", "/software/point-in-time/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/", "/design/", "/design/dependencies/", "/design/order-of-addition/", "/design/defector/", "/design/vibrating-plate/", "/design/vintages/", "/design/materials/"];
 const pageFile = (url) => url === "/" ? path.join(root, "index.html") : path.join(root, url.slice(1), "index.html");
 const pagePath = (url) => url === "/" ? "/index.html" : `${url}index.html`;
 const existingPages = () => pages.filter((url) => existsSync(pageFile(url)));
@@ -160,7 +160,7 @@ test("release byte budgets are respected", () => {
   // Budget is per page: the JavaScript a page actually loads. The shared scripts stay small; the Systems gallery's page-only scripts get their own, larger allowance.
   for (const url of existingPages()) {
     const html = readFileSync(pageFile(url), "utf8"), srcs = [...html.matchAll(/<script[^>]+src="(\/assets\/js\/[^"]+)"/g)].map((m) => m[1]);
-    const bytes = srcs.reduce((t, f) => t + statSync(path.join(root, f)).size, 0), limit = srcs.some((f) => /systems-art/.test(f)) ? 110_000 : 40_000;
+    const bytes = srcs.reduce((t, f) => t + statSync(path.join(root, f)).size, 0), limit = srcs.some((f) => /systems-art/.test(f)) ? 135_000 : 52_000; // includes the environment shaders and flock (about 29 KB)
     assert.ok(bytes <= limit, `${url}: JS ${bytes} bytes exceeds ${limit}`);
   }
   const images = path.join(root, "assets/img"); if (existsSync(images)) for (const name of readdirSync(images, { recursive: true })) { const file = path.join(images, name); if (statSync(file).isFile()) assert.ok(statSync(file).size <= 400_000, `image exceeds 400 KB: ${path.relative(root, file)}`); }
@@ -174,9 +174,19 @@ test("technology page: every icon exists, every entry has a tier and a note, and
     assert.ok(tool.note && tool.note.length > 10, `${tool.name}: missing note`);
     assert.ok(!("basis" in tool), `${tool.name}: evidence notes stay out of the public repository`);
     if (tool.icon) assert.ok(existsSync(path.join(root, "assets/icons/generic", `${tool.icon}.svg`)) || existsSync(path.join(root, "assets/icons", `${tool.icon}.svg`)), `${tool.name}: icon ${tool.icon} missing`);
-    if (tool.tier === "tried") assert.ok(!tool.pro, `${tool.name}: a tool that is only tried cannot be marked professional`);
+    assert.ok(!("pro" in tool), `${tool.name}: tools carry no marker for the day job`);
   }
   const html = readFileSync(path.join(root, "tools/index.html"), "utf8");
   assert.ok(!/expert|proficien|mastery/i.test(html), "no expertise claims on the tools page");
   assert.ok(!/how well I know|Day to day|Set up and tried/.test(html), "no proficiency framing on the tools page");
+  assert.ok(!/day job|at work|professional work/i.test(html), "no day-job references on the tools page");
+});
+
+test("design studies: every artwork file is listed, every listed file exists, and the home page is built", () => {
+  const works = JSON.parse(read(path.join(root, "src/works.json")));
+  const listed = new Set(works.flatMap((w) => [...(w.images || []), w.poster].filter(Boolean).flatMap((i) => [i.file, i.tall].filter(Boolean))).flatMap((n) => [`${n}.webp`, `${n}-s.webp`]));
+  for (const name of readdirSync(path.join(root, "assets/art"))) assert.ok(listed.has(name), `assets/art/${name} is not listed in src/works.json`);
+  for (const name of listed) assert.ok(existsSync(path.join(root, "assets/art", name)), `missing assets/art/${name}`);
+  const home = read(path.join(root, "index.html"));
+  assert.match(home, /class="env" aria-hidden="true"[^>]*><canvas /); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
 });

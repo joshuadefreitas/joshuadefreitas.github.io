@@ -9,19 +9,19 @@
       "key": "software"
     },
     {
-      "label": "Systems",
-      "href": "/systems/",
-      "key": "systems"
-    },
-    {
-      "label": "Tools",
-      "href": "/tools/",
-      "key": "tools"
-    },
-    {
       "label": "Writing",
       "href": "/writing/",
       "key": "writing"
+    },
+    {
+      "label": "Design",
+      "href": "/design/",
+      "key": "design"
+    },
+    {
+      "label": "Projects",
+      "href": "/systems/",
+      "key": "systems"
     },
     {
       "label": "About",
@@ -46,5 +46,23 @@
       "label": "Instagram",
       "href": "https://www.instagram.com/joshuablazed/"
     }
-  ]
+  ],
+  "more": [
+    {
+      "label": "Tools",
+      "href": "/tools/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "environment": "journey",
+  "compareEnvironments": false,
+  "environments": {
+    "ink": "Living ink",
+    "swarm": "Nocturne",
+    "textile": "Kuro textile",
+    "void": "The void"
+  }
 }

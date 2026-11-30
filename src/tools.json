@@ -1,5 +1,4 @@
 {
-  "legend": "Used in my professional work too",
   "tiers": {
     "daily": "Day to day",
     "regular": "Regularly",
@@ -9,48 +8,42 @@
     {
       "id": "data",
       "title": "Data engineering & platforms",
-      "lede": "The foundation of my professional work: building data platforms, and the analytics and applied AI that run on them.",
+      "lede": "Data platforms, and the analytics and applied AI that run on them.",
       "tools": [
         {
           "name": "Databricks",
           "icon": "databricks",
           "tier": "daily",
-          "pro": true,
-          "note": "A core platform in my professional work. I also keep a small public project on notebook-free Databricks engineering."
+          "note": "I keep a small public project on notebook-free Databricks engineering."
         },
         {
           "name": "Apache Spark",
           "icon": "apachespark",
           "tier": "daily",
-          "pro": true,
           "note": "Distributed data processing, mostly through PySpark."
         },
         {
           "name": "Delta Lake",
           "tier": "daily",
-          "pro": true,
           "note": "Table storage for those platforms.",
           "icon": "delta"
         },
         {
           "name": "SQL",
           "tier": "daily",
-          "pro": true,
-          "note": "A constant at work, and in my own projects too.",
+          "note": "A constant in my own projects.",
           "icon": "database"
         },
         {
           "name": "Snowflake",
           "icon": "snowflake",
           "tier": "daily",
-          "pro": true,
           "note": "Another data platform I work with."
         },
         {
           "name": "Neo4j",
           "icon": "neo4j",
           "tier": "regular",
-          "pro": true,
           "note": "Graph data."
         },
         {
@@ -76,8 +69,7 @@
           "name": "Python",
           "icon": "python",
           "tier": "daily",
-          "pro": true,
-          "note": "Most of what I write, at work and on my own."
+          "note": "Most of what I write."
         },
         {
           "name": "Rust",
@@ -114,7 +106,7 @@
     {
       "id": "ai",
       "title": "AI & machine learning",
-      "lede": "Applied AI at work, and a lot of time spent directing AI coding agents and building the tooling around them.",
+      "lede": "A lot of time spent directing AI coding agents and building the tooling around them.",
       "tools": [
         {
           "name": "AI coding agents",

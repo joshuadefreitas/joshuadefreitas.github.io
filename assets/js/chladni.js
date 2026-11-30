@@ -4,7 +4,7 @@
 (function () {
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var css = function (el, n) { return getComputedStyle(el).getPropertyValue(n).trim(); };
 
   window.Chladni = function (canvas, o) {
     o = o || {};
@@ -43,8 +43,8 @@
     function draw() {
       var t0 = performance.now(); field(); ctx.clearRect(0, 0, W, H); ctx.lineJoin = ctx.lineCap = 'round';
       var soft = new Path2D(), hard = new Path2D(); lines(.2, soft); lines(-.2, soft); lines(0, hard);
-      ctx.strokeStyle = css('--cobalt-soft'); ctx.lineWidth = o.soft || .6; ctx.stroke(soft);
-      ctx.strokeStyle = css('--cobalt'); ctx.lineWidth = o.hard || 1.15; ctx.stroke(hard);
+      ctx.strokeStyle = css(canvas, '--cobalt-soft'); ctx.lineWidth = o.soft || .6; ctx.stroke(soft);
+      ctx.strokeStyle = css(canvas, '--cobalt'); ctx.lineWidth = o.hard || 1.15; ctx.stroke(hard);
       return performance.now() - t0;
     }
     // Pick a quality tier from what a frame actually costs on this device (cold frame, then warm), not from a guess.
@@ -79,7 +79,7 @@
     }
     if (!still) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
-      if (o.pointer) canvas.addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 3; ty = ((e.clientY - r.top) / r.height - .5) * 3; canvas.dataset.pointer = tx.toFixed(2) + ',' + ty.toFixed(2); });
+      if (o.pointer) (o.pointerTarget || canvas).addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 3; ty = ((e.clientY - r.top) / r.height - .5) * 3; canvas.dataset.pointer = tx.toFixed(2) + ',' + ty.toFixed(2); });
       raf = requestAnimationFrame(loop);
     }
     addEventListener('resize', function () { size(); draw(); }); addEventListener('themechange', draw);
