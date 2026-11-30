@@ -188,5 +188,5 @@ test("design studies: every artwork file is listed, every listed file exists, an
   for (const name of readdirSync(path.join(root, "assets/art"))) assert.ok(listed.has(name), `assets/art/${name} is not listed in src/works.json`);
   for (const name of listed) assert.ok(existsSync(path.join(root, "assets/art", name)), `missing assets/art/${name}`);
   const home = read(path.join(root, "index.html"));
-  assert.match(home, /class="env" aria-hidden="true"[^>]*><canvas /); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
+  assert.match(home, /class="env" aria-hidden="true"[^>]*><canvas /); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); for (const url of existingPages()) assert.ok(!/data engineer/i.test(page(url).source), `${url}: the identity is engineer`); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
 });

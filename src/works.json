@@ -3,7 +3,7 @@
     "slug": "dependencies",
     "no": "01",
     "title": "Dependencies",
-    "kind": "Rendered study",
+    "kind": "Rendered",
     "year": "2026",
     "span": "w12",
     "line": "852 imports an early version of Workbench recorded between 206 files of pytest, built as a structure you could walk past.",
@@ -189,7 +189,7 @@
     "slug": "vintages",
     "no": "05",
     "title": "Vintages",
-    "kind": "Rendered study",
+    "kind": "Rendered",
     "year": "2026",
     "span": "w8",
     "line": "One series, as it stood on each date it was published.",
@@ -230,7 +230,7 @@
     "slug": "materials",
     "no": "06",
     "title": "Materials",
-    "kind": "Material studies",
+    "kind": "Rendered",
     "year": "2026",
     "span": "w12",
     "line": "Machined metal, carbon weave and polished chrome.",
@@ -259,7 +259,7 @@
     ],
     "encodes": [],
     "about": [
-      "Studies in how surfaces take light. No data: geometry, shading and patience."
+      "Experiments in how surfaces take light. No data: geometry, shading and patience."
     ],
     "source": "Original geometry and shaders.",
     "made": "A small path tracer written for this site’s artwork."

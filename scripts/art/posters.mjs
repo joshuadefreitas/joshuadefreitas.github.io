@@ -19,12 +19,16 @@ try {
     const data = await evaluate(ctx, s, `(() => { const c = document.getElementById('${id}'), o = document.createElement('canvas'); o.width = 1600; o.height = 900; const x = o.getContext('2d'); x.fillStyle = '#080909'; x.fillRect(0, 0, 1600, 900); x.drawImage(c, 0, 0, 1600, 900); return o.toDataURL('image/png'); })()`);
     await writeFile(`out/${file}.png`, png(data));
   }
+  // The social card is the front page itself, held still, without the navigation. Run with a graphics chip for a
+  // faithful picture of the background.
   await viewport(ctx, s, 1200, 630);
-  await navigate(ctx, s, absolute(ctx, "/scripts/social-card.html"));
-  await evaluate(ctx, s, "Promise.all([document.fonts.ready, document.images[0].decode()])");
-  await delay(400);
-  const card = await ctx.cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 86 }, s.id);
-  await writeFile("assets/img/social-card.jpg", Buffer.from(card.data, "base64"));
+  await media(ctx, s, { "prefers-reduced-motion": "no-preference", "prefers-color-scheme": "dark" });
+  await ctx.cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: "try{sessionStorage.setItem('env-travelled','19')}catch(e){}" }, s.id); // the ink stroke, lit
+  await navigate(ctx, s, absolute(ctx, "/"));
+  await evaluate(ctx, s, `(() => { document.documentElement.dataset.theme = 'dark'; const st = document.createElement('style'); st.textContent = '.mast nav,.mast .theme,.env-controls,.env-hero .dek,.env-hero .kicker,.skip{display:none!important}.mast{border:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.mast::before,.mast::after{display:none!important}.env-hero{min-height:560px!important}.env-hero .opening-text{padding-bottom:70px!important}.env-hero .opening-text h1{font-size:76px!important}.wordmark{font-size:30px!important}.mast .wrap{padding-top:22px!important}'; document.head.appendChild(st); dispatchEvent(new Event('resize')); return document.fonts.ready.then(() => 1); })()`);
+  await delay(2500);
+  const card = await ctx.cdp.send("Page.captureScreenshot", { format: "png" }, s.id);
+  await writeFile("assets/img/social-card.png", Buffer.from(card.data, "base64"));
   for (const size of [32, 180]) {
     await viewport(ctx, s, size, size);
     await navigate(ctx, s, absolute(ctx, "/assets/mark.svg"));

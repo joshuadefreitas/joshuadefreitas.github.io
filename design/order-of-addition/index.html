@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order of addition — Joshua de Freitas</title>
-<meta name="description" content="The same numbers, added in 220 different orders, do not give the same answer. A study by Joshua de Freitas, with what it encodes and how it was made.">
+<meta name="description" content="The same numbers, added in 220 different orders, do not give the same answer. By Joshua de Freitas: what it shows and how it was made.">
 <meta name="author" content="Joshua de Freitas">
 <meta name="theme-color" content="#f5f2eb">
 <link rel="canonical" href="https://joshuadefreitas.github.io/design/order-of-addition/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Joshua de Freitas">
 <meta property="og:title" content="Order of addition — Joshua de Freitas">
-<meta property="og:description" content="The same numbers, added in 220 different orders, do not give the same answer. A study by Joshua de Freitas, with what it encodes and how it was made.">
+<meta property="og:description" content="The same numbers, added in 220 different orders, do not give the same answer. By Joshua de Freitas: what it shows and how it was made.">
 <meta property="og:url" content="https://joshuadefreitas.github.io/design/order-of-addition/">
 <meta property="og:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
-<meta property="og:image:alt" content="Joshua de Freitas. Developer tools, simulations, research systems.">
+<meta property="og:image:alt" content="Joshua de Freitas. Software, complex systems, and whatever else seemed like a good idea at the time.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Order of addition — Joshua de Freitas">
-<meta name="twitter:description" content="The same numbers, added in 220 different orders, do not give the same answer. A study by Joshua de Freitas, with what it encodes and how it was made.">
+<meta name="twitter:description" content="The same numbers, added in 220 different orders, do not give the same answer. By Joshua de Freitas: what it shows and how it was made.">
 <meta name="twitter:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
 <link rel="icon" type="image/svg+xml" href="/assets/emblem.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
@@ -47,7 +47,7 @@
 <section class="wrap block"><h2>About</h2><p class="t">Floating-point addition is not associative: (a + b) + c need not equal a + (b + c). A graphics chip that splits a sum across many workers is choosing an order, and so is a compiler that is allowed to rearrange arithmetic.</p><p class="t">That is why a tool that compares results across hardware has to say, before anything runs, what counts as the same.</p><p class="t"><a class="mono ul more" href="/software/numerical-parity/">Related: Numerical parity →</a></p></section>
 <section class="wrap block"><h2>What it encodes</h2><div class="scroll" role="region" aria-label="Table: what the picture encodes" tabindex="0"><table class="checked"><tr><th>In the picture</th><th>Meaning</th></tr><tr><td>A line</td><td>One order of the same 4,096 numbers</td></tr><tr><td>Left to right</td><td>Progress through the sum</td></tr><tr><td>Up and down</td><td>Drift of the 32-bit running sum from the 64-bit one, in units in the last place of the total</td></tr><tr><td>Bars at the right</td><td>How many orders ended on each answer</td></tr><tr><td>Acid green</td><td>The order smallest-first</td></tr></table></div></section>
 <section class="wrap block"><h2>Source and method</h2><p class="t">Computed in your browser. The numbers are pseudo-random, positive, and span five orders of magnitude.</p><p class="s2">assets/js/order.js, with Math.fround for 32-bit rounding.</p></section>
-<nav class="wrap contact-list" aria-label="Next study"><a href="/design/defector/"><span class="mono">Next study</span><span>One defector</span></a></nav></div>
+<nav class="wrap contact-list" aria-label="Next piece"><a href="/design/defector/"><span class="mono">Next</span><span>One defector</span></a></nav></div>
 </main>
 <footer class="site"><div class="wrap">
   <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X ↗</a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a></nav>
