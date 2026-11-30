@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One defector — Joshua de Freitas</title>
+<meta name="description" content="A grid of players, one of whom stops cooperating. A study by Joshua de Freitas, with what it encodes and how it was made.">
+<meta name="author" content="Joshua de Freitas">
+<meta name="theme-color" content="#f5f2eb">
+<link rel="canonical" href="https://joshuadefreitas.github.io/design/defector/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Joshua de Freitas">
+<meta property="og:title" content="One defector — Joshua de Freitas">
+<meta property="og:description" content="A grid of players, one of whom stops cooperating. A study by Joshua de Freitas, with what it encodes and how it was made.">
+<meta property="og:url" content="https://joshuadefreitas.github.io/design/defector/">
+<meta property="og:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
+<meta property="og:image:alt" content="Joshua de Freitas. Developer tools, simulations, research systems.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One defector — Joshua de Freitas">
+<meta name="twitter:description" content="A grid of players, one of whom stops cooperating. A study by Joshua de Freitas, with what it encodes and how it was made.">
+<meta name="twitter:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
+<link rel="icon" type="image/svg+xml" href="/assets/emblem.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<script src="/assets/js/theme.js"></script>
+<link rel="stylesheet" href="/assets/css/site.css">
+
+
+</head>
+<body>
+<div class="env" aria-hidden="true" data-default="journey" data-compare="" data-concepts="{&quot;ink&quot;:&quot;Living ink&quot;,&quot;swarm&quot;:&quot;Nocturne&quot;,&quot;textile&quot;:&quot;Kuro textile&quot;,&quot;void&quot;:&quot;The void&quot;}"><canvas aria-hidden="true"></canvas></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap">
+  <a class="wordmark" href="/">Joshua de Freitas</a>
+  <nav aria-label="Primary"><a href="/software/">Software</a><a href="/writing/">Writing</a><a href="/design/" aria-current="page">Design</a><a href="/systems/">Projects</a><a href="/about/">About</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch to the dark theme">Dark</button>
+</div></header>
+
+<main id="main" tabindex="-1">
+<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><div class="kicker"><i></i><span class="mono">03 · Playable model · 2026</span></div><h1>One defector</h1><p class="dek">A grid of players, one of whom stops cooperating.</p></header></div>
+<section class="instrument stage" aria-labelledby="d-h">
+  <div class="head"><h2 id="d-h">One defector</h2><div><p class="say">Nowak and May’s spatial prisoner’s dilemma. Everyone copies their most successful neighbour. One player begins by defecting.</p></div></div>
+  <div class="board"><canvas id="defector" role="img" aria-label="A square grid of players. Starting from a single defector, symmetric patterns of defection and cooperation spread outward. The line below reports the generation and the share cooperating."></canvas><noscript><img src="/assets/art/defector-s.webp" alt="The pattern after many generations, with recent defectors raised in green."></noscript></div>
+  <div class="controls" id="d-controls" hidden><button class="btn" id="d-play" type="button" aria-pressed="false">Play</button><button class="btn ghost" id="d-step" type="button">One step</button><button class="btn ghost" id="d-reset" type="button">Start again</button><label class="mono" for="d-b">Reward for defecting, b <input id="d-b" type="range" min="1.05" max="2" step="0.05" value="1.85"> <output id="d-bv" for="d-b">1.85</output></label></div>
+  <p class="readout" id="d-readout" role="status"></p>
+  <ul class="key mono" aria-label="Key"><li><i style="background:#161918"></i>Cooperates</li><li><i style="background:#707775"></i>Defects</li><li><i style="background:#c5f500"></i>Just turned to defect</li><li><i style="background:#f1f2ec"></i>Just turned to cooperate</li></ul>
+</section><figure class="full"><img src="/assets/art/defector-s.webp" srcset="/assets/art/defector-s.webp 900w, /assets/art/defector.webp 2160w" sizes="100vw" width="2160" height="1215" alt="Rendered image. A square field of low dark blocks with tall acid-green ones arranged in a symmetric pattern." loading="lazy" decoding="async"><figcaption class="wrap"><span class="mono">The same model after 128 generations on a larger grid, rendered. Height and colour mark cells that have just switched.</span></figcaption></figure>
+<section class="wrap block"><h2>About</h2><p class="t">Nowak and May showed in 1992 that a spatial version of the prisoner’s dilemma, with no memory and no strategy beyond copying the most successful neighbour, can produce patterns of great intricacy.</p><p class="t">Each player plays its neighbours and itself. Cooperating earns 1 for each cooperating partner; defecting earns b. For b between 1.8 and 2, a single defector grows into the kaleidoscope you see. Move b, or click any cell, and the history changes.</p><p class="t">The rendered image above is the same computation after 128 generations on a larger grid.</p></section>
+<section class="wrap block"><h2>What it encodes</h2><div class="scroll" role="region" aria-label="Table: what the picture encodes" tabindex="0"><table class="checked"><tr><th>In the picture</th><th>Meaning</th></tr><tr><td>A cell</td><td>One player, who cooperates or defects</td></tr><tr><td>Dark</td><td>Cooperated last time and still does</td></tr><tr><td>Grey</td><td>Defected last time and still does</td></tr><tr><td>Acid green</td><td>Has just turned to defection</td></tr><tr><td>Pale</td><td>Has just turned back to cooperation</td></tr></table></div></section>
+<section class="wrap block"><h2>Source and method</h2><p class="t">M. A. Nowak and R. M. May, “Evolutionary games and spatial chaos”, Nature 359 (1992), 826–829.</p><p class="s2">assets/js/defector.js; the still was rendered with a small path tracer written for this site’s artwork.</p></section>
+<nav class="wrap contact-list" aria-label="Next study"><a href="/design/vibrating-plate/"><span class="mono">Next study</span><span>Vibrating plate</span></a></nav></div>
+</main>
+<footer class="site"><div class="wrap">
+  <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X ↗</a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a></nav>
+  <nav aria-label="More"><a class="ul" href="/tools/">Tools</a><a class="ul" href="/contact/">Contact</a></nav>
+  <span class="mono">© <span id="year">2026</span> Joshua de Freitas · Madrid</span>
+</div></footer>
+<script src="/assets/js/chladni.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+
+<script src="/assets/js/defector.js" defer></script>
+<script src="/assets/js/environment.js" defer></script>
+</body>
+</html>

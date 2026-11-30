@@ -12,9 +12,9 @@ export class CDP {
   on(method, listener) { const all = this.listeners.get(method) || []; all.push(listener); this.listeners.set(method, all); return () => this.listeners.set(method, all.filter((fn) => fn !== listener)); }
   async close() { for (const slot of this.pending.values()) slot.reject(new Error("CDP closed")); this.pending.clear(); this.ws.close(); }
 }
-export async function launch(executable) {
+export async function launch(executable, extra = []) {
   const userDataDir = await mkdtemp(path.join(os.tmpdir(), "site-qa-"));
-  const args = ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio", "--force-device-scale-factor=1", "--remote-debugging-port=0", `--user-data-dir=${userDataDir}`, "about:blank"];
+  const args = ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--mute-audio", "--force-device-scale-factor=1", "--remote-debugging-port=0", `--user-data-dir=${userDataDir}`, ...extra, "about:blank"];
   const child = spawn(executable, args, { stdio: ["ignore", "pipe", "pipe"] });
   let stderr = "";
   const endpoint = await new Promise((resolve, reject) => {

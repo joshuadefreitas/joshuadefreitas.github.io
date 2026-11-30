@@ -12,7 +12,6 @@ import { pages, absolute, session, destroy, navigate, media, viewport, screensho
 import network from "./scenarios/network.mjs";
 import themes from "./scenarios/themes.mjs";
 import reducedmotion from "./scenarios/reducedmotion.mjs";
-import plateControls from "./scenarios/plate-controls.mjs";
 import keyboard from "./scenarios/keyboard.mjs";
 import a11yTree from "./scenarios/a11y-tree.mjs";
 import touchSmall from "./scenarios/touch-small.mjs";
@@ -20,9 +19,8 @@ import perfThrottled from "./scenarios/perf-throttled.mjs";
 import fonts from "./scenarios/fonts.mjs";
 import transitions from "./scenarios/transitions.mjs";
 import essay from "./scenarios/essay.mjs";
-import hoverPointer from "./scenarios/hover-pointer.mjs";
 
-const scenarios = { network, themes, reducedmotion, "plate-controls": plateControls, keyboard, "a11y-tree": a11yTree, "touch-small": touchSmall, "perf-throttled": perfThrottled, fonts, transitions, essay, "hover-pointer": hoverPointer };
+const scenarios = { network, themes, reducedmotion, keyboard, "a11y-tree": a11yTree, "touch-small": touchSmall, "perf-throttled": perfThrottled, fonts, transitions, essay };
 function args(argv) { const out = { base: "http://127.0.0.1:8750", out: "out/browser", shots: false }; for (let i = 0; i < argv.length; i++) { const key = argv[i]; if (key === "--shots") out.shots = true; else if (key.startsWith("--")) out[key.slice(2)] = argv[++i]; } return out; }
 async function executable(value) { if (value) return value; for (const name of ["chromium", "chromium-browser", "google-chrome"]) { try { await access(name, constants.X_OK); return name; } catch {} for (const directory of (process.env.PATH || "").split(path.delimiter)) { try { const candidate = path.join(directory, name); await access(candidate, constants.X_OK); return candidate; } catch {} } } throw new Error("No Chromium found. Pass --chromium /absolute/path/to/chromium"); }
 async function shots(ctx, out) { for (const [width,height] of [[1440,900],[820,1180],[390,844]]) for (const theme of ["light","dark"]) for (const page of pages) { const s=await session(ctx); try { await viewport(ctx,s,width,height,width<600); await media(ctx,s,{"prefers-color-scheme":theme}); await navigate(ctx,s,absolute(ctx,page)); const label=(page==="/"?"home":page.slice(1,-1).replaceAll("/","-")); await screenshot(ctx,s,path.join(out,"shots",`shots-${label}-${theme}-${width}x${height}.png`)); } finally { await destroy(ctx,s); } } }

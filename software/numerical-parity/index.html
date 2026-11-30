@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Numerical parity — Joshua de Freitas</title>
-<meta name="description" content="A private prototype that checks whether the same computation gives the same numbers on different hardware, with the standard of equivalence declared before anything runs.">
+<meta name="description" content="A private prototype that tests whether a computation gives agreeing results on different hardware, with the standard of agreement declared before anything runs.">
 <meta name="author" content="Joshua de Freitas">
 <meta name="theme-color" content="#f5f2eb">
 <link rel="canonical" href="https://joshuadefreitas.github.io/software/numerical-parity/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Joshua de Freitas">
 <meta property="og:title" content="Numerical parity — Joshua de Freitas">
-<meta property="og:description" content="A private prototype that checks whether the same computation gives the same numbers on different hardware, with the standard of equivalence declared before anything runs.">
+<meta property="og:description" content="A private prototype that tests whether a computation gives agreeing results on different hardware, with the standard of agreement declared before anything runs.">
 <meta property="og:url" content="https://joshuadefreitas.github.io/software/numerical-parity/">
 <meta property="og:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
 <meta property="og:image:alt" content="Joshua de Freitas. Developer tools, simulations, research systems.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Numerical parity — Joshua de Freitas">
-<meta name="twitter:description" content="A private prototype that checks whether the same computation gives the same numbers on different hardware, with the standard of equivalence declared before anything runs.">
+<meta name="twitter:description" content="A private prototype that tests whether a computation gives agreeing results on different hardware, with the standard of agreement declared before anything runs.">
 <meta name="twitter:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
 <link rel="icon" type="image/svg+xml" href="/assets/emblem.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
@@ -33,10 +33,11 @@
 
 </head>
 <body>
+<div class="env" aria-hidden="true" data-default="journey" data-compare="" data-concepts="{&quot;ink&quot;:&quot;Living ink&quot;,&quot;swarm&quot;:&quot;Nocturne&quot;,&quot;textile&quot;:&quot;Kuro textile&quot;,&quot;void&quot;:&quot;The void&quot;}"><canvas aria-hidden="true"></canvas></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
   <a class="wordmark" href="/">Joshua de Freitas</a>
-  <nav aria-label="Primary"><a href="/software/" aria-current="page">Software</a><a href="/systems/">Systems</a><a href="/tools/">Tools</a><a href="/writing/">Writing</a><a href="/about/">About</a></nav>
+  <nav aria-label="Primary"><a href="/software/" aria-current="page">Software</a><a href="/writing/">Writing</a><a href="/design/">Design</a><a href="/systems/">Projects</a><a href="/about/">About</a></nav>
   <button class="theme" id="theme" type="button" aria-label="Switch to the dark theme">Dark</button>
 </div></header>
 
@@ -68,11 +69,12 @@
 </main>
 <footer class="site"><div class="wrap">
   <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X ↗</a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a></nav>
+  <nav aria-label="More"><a class="ul" href="/tools/">Tools</a><a class="ul" href="/contact/">Contact</a></nav>
   <span class="mono">© <span id="year">2026</span> Joshua de Freitas · Madrid</span>
 </div></footer>
 <script src="/assets/js/chladni.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 
-
+<script src="/assets/js/environment.js" defer></script>
 </body>
 </html>

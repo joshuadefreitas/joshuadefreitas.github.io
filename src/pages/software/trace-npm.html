@@ -3,7 +3,7 @@
 <header class="open">
   <div class="kicker"><i></i><span class="mono">Software · Developer tool</span></div>
   <h1>trace-npm</h1>
-  <p class="dek">npm now asks you to approve install scripts. Nothing tells you what they do. trace-npm runs one under a syscall tracer and reports what it read, started and connected to.</p>
+  <p class="dek">npm now asks you to approve install scripts. Approving one doesn’t tell you what it does. trace-npm runs one under a syscall tracer and reports what it read, started and connected to.</p>
   <div class="status-line"><span class="mono st"><b>Public · alpha</b></span><span class="mono">0.1.0-alpha on npm</span><span class="mono">Apache-2.0</span><span class="mono">Linux · Node 20+ · no dependencies</span></div>
   <p class="links" style="margin-top:22px"><a class="mono ul" href="https://github.com/joshuadefreitas/trace-npm" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><a class="mono ul" href="https://www.npmjs.com/package/trace-npm" target="_blank" rel="noopener noreferrer">Package on npm ↗</a></p>
 </header>
@@ -20,7 +20,7 @@
     <li><b>Honesty about itself</b>Visible accounting for any trace it lost, and a limitations block in every report. JSON output for CI.</li>
   </ul>
   <p class="t" style="margin-top:22px">Try it on a package you’d like to look at. It executes the script, so use a disposable machine or container.</p>
-  <pre class="code">npx trace-npm run --package some-package --script postinstall \
+  <pre class="code" role="region" aria-label="Command example" tabindex="0">npx trace-npm run --package some-package --script postinstall \
   --i-understand-this-executes-untrusted-code</pre>
   <p class="s2">Already have a saved trace? <span style="font-family:var(--mono);font-size:.9em">trace-npm report</span> reads it on any platform.</p>
 </section>
@@ -31,6 +31,7 @@
     <li><b>Not a sandbox</b>The script really runs. The host runner uses a synthetic home directory and a timeout, which limits the damage; it does not remove the risk.</li>
     <li><b>Not a verdict</b>A clean report is not proof that a package is safe, and a flagged read is evidence, not proof of intent.</li>
     <li><b>Not cross-platform yet</b>Live tracing needs Linux and strace. On macOS or Windows, run it in a container.</li>
+    <li><b>Read before sharing</b>In 0.1.0-alpha, some secrets and home-directory paths can remain visible in a report.</li>
     <li><b>Not complete</b>Attribution is per script rather than per nested package, and file contents are never captured.</li>
   </ul>
 </section>

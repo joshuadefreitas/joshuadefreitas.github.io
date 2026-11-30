@@ -1,4 +1,25 @@
-// Verifies reduced-motion freezes the Chladni plate and disables view transitions.
-import { absolute, session, destroy, navigate, evaluate, media, inject, hashCanvas, result } from "../lib/site.mjs";
+// Verifies the living background holds still under reduced motion and when paused, and moves otherwise.
+import { absolute, session, destroy, navigate, evaluate, media, inject, result } from "../lib/site.mjs";
 import { delay } from "../lib/cdp.mjs";
-export default async function reducedmotion(ctx) { const s=await session(ctx), failures=[]; try { await inject(ctx,s,`window.__qaRAF=0;const r=requestAnimationFrame;window.requestAnimationFrame=(f)=>r((t)=>{window.__qaRAF++;f(t)});`); await media(ctx,s,{"prefers-reduced-motion":"reduce"}); await navigate(ctx,s,absolute(ctx,"/")); await delay(300); const start=await evaluate(ctx,s,`(${hashCanvas})('#plate')`), state=await evaluate(ctx,s,"document.querySelector('#plate')?.dataset.governor"); await delay(1500); const end=await evaluate(ctx,s,`(${hashCanvas})('#plate')`), animations=await evaluate(ctx,s,"document.getAnimations().length"), rules=await evaluate(ctx,s,"[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(r=>r.media?.mediaText?.includes('prefers-reduced-motion')&&r.cssRules?.length)}catch{return false}})"); if(start!==end) failures.push("reduced motion plate pixels changed"); if(state) failures.push(`reduced motion plate governor is ${state}`); if(animations) failures.push(`${animations} active animations under reduce`); if(!rules) failures.push("no reduced-motion CSS rule visible"); await media(ctx,s,{"prefers-reduced-motion":"no-preference"}); await navigate(ctx,s,absolute(ctx,"/")); await delay(300); const moving=await evaluate(ctx,s,`(${hashCanvas})('#plate')`); await delay(1500); if(moving===await evaluate(ctx,s,`(${hashCanvas})('#plate')`) && !await evaluate(ctx,s,"document.querySelector('#plate')?.dataset.governor")) failures.push("plate does not animate without reduce"); return result("reducedmotion",failures.length?"FAIL":"PASS",failures.join(" | ")||"plate freezes under reduce"); } finally {await destroy(ctx,s);} }
+export default async function reducedmotion(ctx) {
+  const s = await session(ctx), failures = [];
+  const picture = async () => (await ctx.cdp.send("Page.captureScreenshot", { format: "png" }, s.id)).data;
+  const changes = async () => { const first = await picture(); await delay(1500); return first !== await picture(); };
+  try {
+    await inject(ctx, s, "try{localStorage.removeItem('env-paused')}catch(e){}");
+    await media(ctx, s, { "prefers-reduced-motion": "reduce" });
+    await navigate(ctx, s, absolute(ctx, "/")); await delay(2000);
+    if (!await evaluate(ctx, s, "!!document.querySelector('.env.live')")) failures.push("background did not start");
+    if (await changes()) failures.push("picture changes under reduced motion");
+    if (await evaluate(ctx, s, "!!document.querySelector('.env-pause')")) failures.push("pause control offered although nothing moves");
+    if (await evaluate(ctx, s, "document.getAnimations().length")) failures.push("active animations under reduced motion");
+    await media(ctx, s, { "prefers-reduced-motion": "no-preference" });
+    await navigate(ctx, s, absolute(ctx, "/")); await delay(9000);
+    if (await evaluate(ctx, s, "!!document.querySelector('.env[data-governor]')")) return result("reducedmotion", failures.length ? "FAIL" : "WARN", failures.join(" | ") || "motion not checked: this machine draws too slowly and the background stood down");
+    if (!await changes()) failures.push("background does not move");
+    await evaluate(ctx, s, "document.querySelector('.env-pause')?.click()"); await delay(1000);
+    if (await changes()) failures.push("picture changes while paused");
+    await evaluate(ctx, s, "document.querySelector('.env-pause')?.click()");
+    return result("reducedmotion", failures.length ? "FAIL" : "PASS", failures.join(" | ") || "still under reduced motion and when paused");
+  } finally { await destroy(ctx, s); }
+}
