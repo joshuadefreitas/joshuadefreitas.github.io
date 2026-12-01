@@ -24,6 +24,9 @@ copyright attaches to AI-assisted work depends on jurisdiction.
 pytest is open-source software by its contributors (MIT licence). The figures use only its file-to-file
 connections as read by static analysis; no pytest source code is reproduced.
 
+The link-preview picture (`assets/img/social-card.png`) is a screenshot of the front page held at one moment, drawn by
+`scripts/art/posters.mjs`.
+
 ## Type and marks
 
 Newsreader, Inter and DM Mono, SIL Open Font License 1.1 (`assets/fonts`). The technology logos on the tools

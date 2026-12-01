@@ -6,61 +6,6 @@
   },
   "categories": [
     {
-      "id": "data",
-      "title": "Data engineering & platforms",
-      "lede": "Data platforms, and the analytics and applied AI that run on them.",
-      "tools": [
-        {
-          "name": "Databricks",
-          "icon": "databricks",
-          "tier": "daily",
-          "note": "I keep a small public project on notebook-free Databricks engineering."
-        },
-        {
-          "name": "Apache Spark",
-          "icon": "apachespark",
-          "tier": "daily",
-          "note": "Distributed data processing, mostly through PySpark."
-        },
-        {
-          "name": "Delta Lake",
-          "tier": "daily",
-          "note": "Table storage for those platforms.",
-          "icon": "delta"
-        },
-        {
-          "name": "SQL",
-          "tier": "daily",
-          "note": "A constant in my own projects.",
-          "icon": "database"
-        },
-        {
-          "name": "Snowflake",
-          "icon": "snowflake",
-          "tier": "daily",
-          "note": "Another data platform I work with."
-        },
-        {
-          "name": "Neo4j",
-          "icon": "neo4j",
-          "tier": "regular",
-          "note": "Graph data."
-        },
-        {
-          "name": "SQLite",
-          "icon": "sqlite",
-          "tier": "tried",
-          "note": "Schemas for my own projects."
-        },
-        {
-          "name": "DuckDB",
-          "icon": "duckdb",
-          "tier": "tried",
-          "note": "Analytical schemas for my own projects."
-        }
-      ]
-    },
-    {
       "id": "software",
       "title": "Programming & software development",
       "lede": "Most of my own code is Python, with Rust and TypeScript where the work calls for them.",
@@ -129,7 +74,7 @@
     },
     {
       "id": "science",
-      "title": "Scientific & computational engineering",
+      "title": "Computational engineering",
       "lede": "Numerical computing, simulation and GPU work, where much of the effort goes into checking that the numbers are right.",
       "tools": [
         {
@@ -224,9 +169,64 @@
       ]
     },
     {
+      "id": "data",
+      "title": "Data & platforms",
+      "lede": "Data platforms, and the analytics and applied AI that run on them.",
+      "tools": [
+        {
+          "name": "Databricks",
+          "icon": "databricks",
+          "tier": "daily",
+          "note": "I keep a small public project on notebook-free Databricks engineering."
+        },
+        {
+          "name": "Apache Spark",
+          "icon": "apachespark",
+          "tier": "daily",
+          "note": "Distributed data processing, mostly through PySpark."
+        },
+        {
+          "name": "Delta Lake",
+          "tier": "daily",
+          "note": "Table storage for those platforms.",
+          "icon": "delta"
+        },
+        {
+          "name": "SQL",
+          "tier": "daily",
+          "note": "A constant in my own projects.",
+          "icon": "database"
+        },
+        {
+          "name": "Snowflake",
+          "icon": "snowflake",
+          "tier": "daily",
+          "note": "Another data platform I work with."
+        },
+        {
+          "name": "Neo4j",
+          "icon": "neo4j",
+          "tier": "regular",
+          "note": "Graph data."
+        },
+        {
+          "name": "SQLite",
+          "icon": "sqlite",
+          "tier": "tried",
+          "note": "Schemas for my own projects."
+        },
+        {
+          "name": "DuckDB",
+          "icon": "duckdb",
+          "tier": "tried",
+          "note": "Analytical schemas for my own projects."
+        }
+      ]
+    },
+    {
       "id": "infra",
       "title": "Infrastructure & systems",
-      "lede": "Linux and macOS machines working together, with everything in Git.",
+      "lede": "Three computers at home, Linux and macOS, working together, with everything in Git.",
       "tools": [
         {
           "name": "Linux",

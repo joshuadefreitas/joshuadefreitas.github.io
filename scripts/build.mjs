@@ -67,8 +67,8 @@ ${w.live ? LIVE[w.live].html() : ''}${(w.images || []).map(figure).join('\n')}${
 <section class="wrap block"><h2>About</h2>${w.about.map((p) => `<p class="t">${eh(p)}</p>`).join('')}${related}</section>
 ${table}
 <section class="wrap block"><h2>Source and method</h2><p class="t">${eh(w.source)}</p><p class="s2">${eh(w.made)}</p></section>
-<nav class="wrap contact-list" aria-label="Next study"><a href="/design/${next.slug}/"><span class="mono">Next study</span><span>${eh(next.title)}</span></a></nav></div>`;
-    const description = `${w.line} A study by Joshua de Freitas, with what it encodes and how it was made.`;
+<nav class="wrap contact-list" aria-label="Next piece"><a href="/design/${next.slug}/"><span class="mono">Next</span><span>${eh(next.title)}</span></a></nav></div>`;
+    const description = `${w.line} By Joshua de Freitas: what it shows and how it was made.`;
     return { meta: { path: `/design/${w.slug}/`, title: `${w.title} — Joshua de Freitas`, description, nav: 'design', scripts: w.live ? LIVE[w.live].scripts : [] }, body, file: join(root, 'src/works.json') };
   });
 }
