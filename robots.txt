@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://joshuadefreitas.github.io/sitemap.xml
