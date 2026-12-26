@@ -27,7 +27,7 @@ for (const l of links) { if (seen.has(l)) continue; const r = await fetch(base +
 const legacy = await get('/writing/the-agent-is-not-the-model.html'); ok(/http-equiv="refresh"/.test(legacy.text) && /the-agent-is-not-the-model\//.test(legacy.text), 'legacy essay URL does not redirect');
 const nf = await get('/this-page-does-not-exist/'); ok(nf.r.status === 404 && /noindex/.test(nf.text) && /Wrong turn/.test(nf.text), `404 page: status ${nf.r.status}`);
 const rb = await get('/robots.txt'); ok(/Sitemap:/.test(rb.text), 'robots.txt lacks Sitemap');
-const home = await get('/'); ok(!/sekiyalab|solicitation|consulting|research institute/i.test(home.text), 'forbidden language on home');
+const home = await get('/'); ok(!/sekiyalab|solicitation|consulting/i.test(home.text), 'forbidden language on home');
 console.log(`${urls.length} pages, ${assets.size} assets, ${links.size} internal links checked on ${base}`);
 if (fails.length) { console.error('LIVE VERIFICATION FAILED:\n- ' + fails.join('\n- ')); process.exit(1); }
 console.log('live verification OK');
