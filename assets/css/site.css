@@ -362,3 +362,4 @@ footer.site .env-pause:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.labmap .f{animation:none}}
 @media (max-width:760px){.labmap{display:none}}
 .ideas{padding-bottom:clamp(48px,6vw,84px)}.ideas h2{margin:0 0 14px;font-weight:400;color:var(--ink3)}
+.labmap{margin-top:28px}
