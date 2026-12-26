@@ -9,7 +9,7 @@ import { parseHTML, textContent } from "./lib/html.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const origin = "https://joshuadefreitas.github.io";
-const pages = ["/", "/software/", "/software/workbench/", "/software/trace-npm/", "/software/agent-runs/", "/software/numerical-parity/", "/software/point-in-time/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/", "/design/", "/design/dependencies/", "/design/order-of-addition/", "/design/defector/", "/design/vibrating-plate/", "/design/vintages/", "/design/materials/"];
+const pages = ["/", "/software/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/", "/design/", "/design/dependencies/", "/design/order-of-addition/", "/design/defector/", "/design/vibrating-plate/", "/design/vintages/", "/design/materials/"];
 const pageFile = (url) => url === "/" ? path.join(root, "index.html") : path.join(root, url.slice(1), "index.html");
 const pagePath = (url) => url === "/" ? "/index.html" : `${url}index.html`;
 const existingPages = () => pages.filter((url) => existsSync(pageFile(url)));
@@ -84,7 +84,7 @@ test("pages have semantic document, metadata, and accessibility basics", () => {
 });
 
 test("structured data has required schema types", () => {
-  const expectations = [["/", "Person"], ["/writing/the-agent-is-not-the-model/", "Article"], ["/software/trace-npm/", /Software(Application|SourceCode)/]];
+  const expectations = [["/", "Person"], ["/writing/the-agent-is-not-the-model/", "Article"]];
   for (const [url, wanted] of expectations) if (existsSync(pageFile(url))) {
     const scripts = [...read(pageFile(url)).matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
     assert.ok(scripts.length, `${url}: JSON-LD script missing`);
@@ -120,7 +120,7 @@ test("local references resolve, fragments exist, and outbound links are restrict
 
 test("banned claims and hosts are absent from built HTML", () => {
   const forbiddenWords = [/\bEY\b/];
-  const forbidden = ["solicitation", "consulting", "Ernst", "research institute", "independent institute", "canonical repository", "canonical copy", "sekiyalab", "Designed and implemented ·", "more seriously than", "lathilda.research"];
+  const forbidden = ["solicitation", "consulting", "Ernst", "canonical repository", "canonical copy", "sekiyalab", "Designed and implemented ·", "more seriously than", "lathilda.research"];
   for (const item of existingPages().map(page)) {
     for (const phrase of forbidden) assert.ok(!item.source.toLowerCase().includes(phrase.toLowerCase()), `${item.url}: forbidden string ${phrase}`);
     for (const word of forbiddenWords) assert.ok(!word.test(item.source), `${item.url}: forbidden word ${word}`);

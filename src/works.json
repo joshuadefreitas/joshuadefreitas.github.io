@@ -99,11 +99,7 @@
       "That is why a tool that compares results across hardware has to say, before anything runs, what counts as the same."
     ],
     "source": "Computed in your browser. The numbers are pseudo-random, positive, and span five orders of magnitude.",
-    "made": "assets/js/order.js, with Math.fround for 32-bit rounding.",
-    "related": [
-      "/software/numerical-parity/",
-      "Numerical parity"
-    ]
+    "made": "assets/js/order.js, with Math.fround for 32-bit rounding."
   },
   {
     "slug": "defector",

@@ -4,9 +4,9 @@
   "ogImage": "/assets/img/social-card.png",
   "nav": [
     {
-      "label": "Software",
-      "href": "/software/",
-      "key": "software"
+      "label": "Institutions",
+      "href": "/systems/",
+      "key": "systems"
     },
     {
       "label": "Writing",
@@ -17,11 +17,6 @@
       "label": "Design",
       "href": "/design/",
       "key": "design"
-    },
-    {
-      "label": "Projects",
-      "href": "/systems/",
-      "key": "systems"
     },
     {
       "label": "About",
