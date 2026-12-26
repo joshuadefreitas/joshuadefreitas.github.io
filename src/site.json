@@ -4,19 +4,24 @@
   "ogImage": "/assets/img/social-card.png",
   "nav": [
     {
-      "label": "Institutions",
-      "href": "/systems/",
-      "key": "systems"
-    },
-    {
-      "label": "Writing",
-      "href": "/writing/",
-      "key": "writing"
+      "label": "Software",
+      "href": "/software/",
+      "key": "software"
     },
     {
       "label": "Design",
       "href": "/design/",
       "key": "design"
+    },
+    {
+      "label": "Lab",
+      "href": "/tools/",
+      "key": "lab"
+    },
+    {
+      "label": "Essays",
+      "href": "/writing/",
+      "key": "writing"
     },
     {
       "label": "About",
@@ -44,8 +49,8 @@
   ],
   "more": [
     {
-      "label": "Tools",
-      "href": "/tools/"
+      "label": "Archive",
+      "href": "/systems/"
     },
     {
       "label": "Contact",

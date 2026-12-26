@@ -338,3 +338,27 @@ footer.site .env-pause:hover{color:var(--ink)}
 .env-hero .opening-text .dek{max-width:31em}
 .env-hero{position:relative}
 @media (max-width:760px){.env-hero .opening-text h1{font-size:clamp(42px,12.4vw,64px)}}
+
+/* institutions, lab */
+.inst{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(22px,4vw,56px);align-items:center;margin-bottom:clamp(30px,4vw,54px)}
+.inst-kind{margin:0 0 10px;color:var(--ink3)}
+.inst-name{margin:0 0 16px;font:300 clamp(44px,5.6vw,80px)/1 var(--serif);letter-spacing:-.022em;color:var(--ink)}
+.inst-text{margin:0;font:400 20px/1.5 var(--serif);color:var(--ink2);max-width:28em}
+.lede.big{font-size:clamp(34px,4.6vw,64px);line-height:1.08;max-width:17em}
+.machines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:0}
+.machines>div{border-top:1px solid var(--ink);padding-top:16px}
+.machines dt{color:var(--ink3);margin-bottom:14px}
+.machines dd{margin:0;font:400 17px/1.55 var(--sans);color:var(--ink2)}
+.machines b{display:block;margin-bottom:10px;font:300 clamp(32px,3.6vw,50px)/1.05 var(--serif);letter-spacing:-.018em;color:var(--ink)}
+.stack{margin:clamp(26px,3.4vw,44px) 0 0;font:300 clamp(20px,2vw,27px)/1.45 var(--serif);max-width:36em;color:var(--ink2)}
+@media (max-width:760px){.inst,.machines{grid-template-columns:minmax(0,1fr)}}
+
+.labmap{margin:0 0 clamp(28px,4vw,52px)}.labmap svg{display:block;width:100%;height:auto}
+.labmap rect{fill:var(--bg);stroke:var(--ink);stroke-width:1}.labmap .soft rect{stroke:var(--rule2);stroke-dasharray:4 4}.labmap .core rect{stroke-width:2.5}
+.labmap text{text-anchor:middle;fill:var(--ink)}.labmap .t{font:300 30px var(--serif)}.labmap .s,.labmap .l{font:400 13px var(--mono);fill:var(--ink3)}
+.labmap .w{fill:none;stroke:var(--rule2);stroke-width:1.5}
+.labmap .f{fill:none;stroke:var(--cobalt);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 46;animation:labflow 2.4s linear infinite}.labmap .f.b{animation-duration:4.8s}
+@keyframes labflow{to{stroke-dashoffset:-48}}
+@media (prefers-reduced-motion:reduce){.labmap .f{animation:none}}
+@media (max-width:760px){.labmap{display:none}}
+.ideas{padding-bottom:clamp(48px,6vw,84px)}.ideas h2{margin:0 0 14px;font-weight:400;color:var(--ink3)}

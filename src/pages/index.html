@@ -6,18 +6,29 @@
   <p class="dek">I’m Joshua, an engineer based in Madrid. My interests run across computation, economics, game theory, intelligence and creative work.</p>
 </div>
 </section>
-<section class="s" id="systems" data-lazy-gallery><div class="wrap hs">
-  <h2 class="hs-label mono"><span>01</span>Institutions</h2>
-  <p class="lede">Most of my work now happens in two places: a research institute and a creative studio.</p>
-  <ul class="projects">
-    <li><a class="proj" href="/systems/#sekiya"><span class="sys-art"><canvas data-art="sekiya" role="img" aria-label="Simulated agents moving and clustering"></canvas></span><span class="proj-meta"><span class="mono">Sekiya</span></span><span class="proj-title">Independent research institute</span></a></li>
-    <li><a class="proj" href="/systems/#veceryl"><span class="sys-art"><canvas data-art="veceryl" role="img" aria-label="Warm translucent ribbons"></canvas></span><span class="proj-meta"><span class="mono">Veceryl</span></span><span class="proj-title">Multidisciplinary creative studio</span></a></li>
-  </ul>
-  <p class="more-row"><a class="mono ul more" href="/systems/">What they do →</a></p>
-  <p class="more-row"><button class="plate-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause the pictures</button></p>
+<section class="s" id="software" data-lazy-gallery><div class="wrap hs">
+  <h2 class="hs-label mono"><span>01</span>Software &amp; AI engineering</h2>
+  <article class="inst" id="sekiya"><div class="sys-art"><canvas data-art="sekiya" role="img" aria-label="Simulated agents moving and clustering"></canvas></div><div><p class="mono inst-kind">Research institute</p><h3 class="inst-name">Sekiya</h3><p class="inst-text">An independent research institute studying how intelligent agents and economic systems form expectations, interact and decide under uncertainty. I build the technology its research needs: experiments with artificial agents, tamper-evident forecasting records and simulations.</p></div></article>
+  <div class="rows">
+    <a class="row" href="https://joshuadefreitas.github.io/neural-field-study/"><h3>Neural Field Study<small class="mono st">Public · interactive</small></h3><p>A small mathematical toy you can run in the browser: what happens when nearby activity helps and distant activity pushes back.</p><span class="mono">Open ↗</span></a>
+  </div>
+  <p class="more-row"><a class="mono ul more" href="/software/">Software &amp; AI engineering →</a></p>
+</div></section>
+<section class="s design-band stage" id="design"><div class="wrap hs">
+  <h2 class="hs-label mono"><span>02</span>Creative design</h2>
+  <article class="inst" id="veceryl"><div class="sys-art"><canvas data-art="veceryl" role="img" aria-label="Warm translucent ribbons"></canvas></div><div><p class="mono inst-kind">Creative studio</p><h3 class="inst-name">Veceryl</h3><p class="inst-text">A multidisciplinary creative studio: art, computation, cinema, design and conceptual expression. It directs, researches, produces and publishes original work, and is not tied to one style or medium.</p></div></article>
+    <p class="lede">Design studies made with code. Some start from data; some are just there to be looked at.</p>
+  {{{works:home}}}
+  <p class="more-row"><a class="mono ul more" href="/design/">All six →</a></p>
+</div></section>
+<section class="s" id="lab"><div class="wrap hs">
+  <h2 class="hs-label mono"><span>03</span>Lab &amp; technology</h2>
+  <p class="lede big">A home lab of three machines, which is a hobby of its own.</p>
+  {{> lab}}
+  <p class="more-row"><a class="mono ul more" href="/tools/">The full stack →</a></p>
 </div></section>
 <section class="s" id="writing"><div class="wrap hs">
-  <h2 class="hs-label mono"><span>02</span>Writing</h2>
+  <h2 class="hs-label mono"><span>04</span>Essays</h2>
   <div>
     <p class="lede">Essays and notes, when there is something worth saying.</p>
     <div class="posts">
@@ -26,33 +37,20 @@
     <p style="margin-top:26px"><a class="mono ul more" href="/writing/">All writing →</a></p>
   </div>
 </div></section>
-<section class="s design-band stage" id="design"><div class="wrap hs">
-  <h2 class="hs-label mono"><span>03</span>Design</h2>
-  <p class="lede">Form, material, light and movement, made with code. Some start from data; some are just there to be looked at.</p>
-  {{{works:home}}}
-  <p class="more-row"><a class="mono ul more" href="/design/">All six →</a></p>
-</div></section>
-<section class="s" id="software"><div class="wrap hs">
-  <h2 class="hs-label mono"><span>04</span>Experiments</h2>
-  <div>
-    <p class="lede">Software now grows out of the research and creative work. Some of it stands on its own.</p>
-    <div class="rows">
-      <a class="row" href="https://joshuadefreitas.github.io/neural-field-study/"><h3>Neural Field Study<small class="mono st">Public · interactive</small></h3><p>A small mathematical toy you can run in the browser: what happens when nearby activity helps and distant activity pushes back.</p><span class="mono">Open ↗</span></a>
-    </div>
-    <aside class="lab" aria-labelledby="lab-h">
-      <h3 id="lab-h" class="mono">The lab</h3>
-      <p>Most of this runs on three computers at home, which is a hobby of its own.</p>
-      <dl>
-        <div><dt class="mono">Always on</dt><dd>A small Debian machine that takes the long jobs and keeps an eye on the others.</dd></div>
-        <div><dt class="mono">Heavy lifting</dt><dd>An Arch laptop with an NVIDIA GPU, for CUDA and Vulkan.</dd></div>
-        <div><dt class="mono">Desk</dt><dd>A Mac, for the building, the graphics and the rendering.</dd></div>
-      </dl>
-      <a class="mono ul more" href="/tools/">One private network, everything in Git →</a>
-    </aside>
-  </div>
+<section class="s" id="archive"><div class="wrap hs">
+  <h2 class="hs-label mono"><span>05</span>Archive</h2>
+  <p class="lede">Set aside for now. Some I’d like to return to.</p>
+  <ul class="projects">
+    <li><a class="proj" href="/systems/#fadeaway"><span class="sys-art"><canvas data-art="fadeaway" role="img" aria-label="A basketball half-court with players and a passed ball"></canvas></span><span class="proj-meta"><span class="mono">Fadeaway</span></span><span class="proj-title">Games &amp; Simulation</span></a></li>
+    <li><a class="proj" href="/systems/#mundias"><span class="sys-art"><canvas data-art="mundias" role="img" aria-label="A dot-matrix globe with event pulses"></canvas></span><span class="proj-meta"><span class="mono">Mundias</span></span><span class="proj-title">World Intelligence &amp; Forecasting</span></a></li>
+    <li><a class="proj" href="/systems/#palinoir"><span class="sys-art"><canvas data-art="palinoir" role="img" aria-label="A blue reaction-diffusion pattern"></canvas></span><span class="proj-meta"><span class="mono">Palinoir</span></span><span class="proj-title">Computational Engineering &amp; Simulation</span></a></li>
+    <li><a class="proj" href="/systems/#ghalvera"><span class="sys-art"><canvas data-art="ghalvera" role="img" aria-label="A network of linked nodes"></canvas></span><span class="proj-meta"><span class="mono">Ghalvera</span></span><span class="proj-title">Security &amp; Systems Engineering</span></a></li>
+  </ul>
+  <p class="more-row"><a class="mono ul more" href="/systems/">The archive →</a></p>
+  <p class="more-row"><button class="plate-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause the pictures</button></p>
 </div></section>
 <section class="s" id="about"><div class="wrap hs">
-  <h2 class="hs-label mono"><span>05</span>About</h2>
+  <h2 class="hs-label mono"><span>06</span>About</h2>
   <div class="prose">
     <p>I’m an engineer based in Madrid. I explore complex systems, economics and game theory, and experiment with art and design. I’m particularly interested in how people and artificial agents reason and decide, and in the relationship between humans and technology.</p>
     <p><a class="mono ul more" href="/about/">More about me →</a></p>
