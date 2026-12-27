@@ -96,3 +96,4 @@ footer.site a,footer.site .mono{color:#d8d4cb}
 @media (max-width:1000px){.hero-foot{grid-template-columns:1fr 1fr}.dial{display:none}.instr{grid-template-columns:minmax(0,1fr)}.knobs{border-left:0;border-top:1px solid var(--rule2)}.cards{grid-template-columns:1fr 1fr}.card:first-child{grid-column:1/-1}}
 @media (max-width:760px){.hero h1{font-size:12.4vw}.hero h1 span{text-wrap:wrap;max-width:6.3em}.hero-foot,.band-head,.shelf,.cards{grid-template-columns:minmax(0,1fr)}.plate-main .frame{aspect-ratio:4/5}.plate-main .frame::after{inset:10px}.strip span:first-child{display:none}.wordmark{font-size:16px}.wordmark::before{display:none}}
 @media print{#field,.quote{display:none}}
+@media (min-width:901px){main .prose a.ul{display:inline;line-height:inherit;padding-block:0}}
