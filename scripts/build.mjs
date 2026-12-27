@@ -20,7 +20,7 @@ function renderTools() {
   const used = [...new Set(tools.categories.flatMap((c) => c.tools.map((t) => t.icon).filter(Boolean)))].sort();
   let out = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${used.map(symbol).join('')}</svg>\n`;
   tools.categories.forEach((c, i) => {
-    out += `<section class="s tcat" id="${c.id}"><div class="wrap grid"><div class="rail"><h2><span>${String(i + 1).padStart(2, '0')}</span>${eh(c.title)}</h2></div><div>\n<p class="lede">${eh(c.lede)}</p>\n`;
+    out += `<section class="s tcat" id="${c.id}"><div class="wrap grid"><div class="rail"><h2>${eh(c.title)}</h2></div><div>\n<p class="lede">${eh(c.lede)}</p>\n`;
     const order = ['daily', 'regular', 'tried'];
     const list = [...c.tools].sort((x, y) => order.indexOf(x.tier) - order.indexOf(y.tier));
     out += `<ul class="tl">`;
@@ -48,7 +48,7 @@ function worksGrid(which) {
   const list = which === 'home' ? HOME.map(([slug, span]) => ({ ...works.find((w) => w.slug === slug), span })) : works;
   const h = which === 'home' ? 'h3' : 'h2';
   const sizes = { w12: '100vw', w8: '(max-width:880px) 100vw, 67vw', w6: '(max-width:880px) 100vw, 50vw', w4: '(max-width:880px) 100vw, 33vw' };
-  return '<ul class="works">' + list.map((w) => `<li class="${w.span}"><a href="/design/${w.slug}/"><div class="pic">${img(lead(w), { sizes: sizes[w.span], eager: which === 'all' && w === list[0] })}</div><div class="meta"><span class="mono">${w.no} · ${eh(w.kind)}</span><${h}>${eh(w.title)}</${h}><p>${eh(w.line)}</p></div></a></li>`).join('') + '</ul>';
+  return '<ul class="works">' + list.map((w) => `<li class="${w.span}"><a href="/design/${w.slug}/"><div class="pic">${img(lead(w), { sizes: sizes[w.span], eager: which === 'all' && w === list[0] })}</div><div class="meta"><${h}>${eh(w.title)}</${h}><span>${eh(w.kind)}</span><p>${eh(w.line)}</p></div></a></li>`).join('') + '</ul>';
 }
 const LIVE = {
   order: { scripts: ['/assets/js/order.js'], html: () => `<section class="instrument" aria-label="Live computation"><canvas id="order" class="order" role="img" aria-label="Running sums of the same numbers in many orders, fanning out from zero. The line below reports how many different answers resulted."></canvas><noscript><img src="/assets/art/order-of-addition-s.webp" alt="Running sums of the same numbers in many orders, fanning out from zero."></noscript><div class="controls"><button class="btn" id="o-again" type="button" hidden>Shuffle again with new numbers</button></div><p class="readout" id="o-readout" role="status"></p></section>` },
@@ -62,7 +62,7 @@ function workPages() {
     const still = w.live && w.poster && w.slug === 'defector' ? figure({ ...w.poster, caption: 'The same model after 128 generations on a larger grid, rendered. Height and colour mark cells that have just switched.' }, 1) : '';
     const table = w.encodes.length ? `<section class="wrap block"><h2>What it encodes</h2><div class="scroll" role="region" aria-label="Table: what the picture encodes" tabindex="0"><table class="checked"><tr><th>In the picture</th><th>Meaning</th></tr>${w.encodes.map(([a, b]) => `<tr><td>${eh(a)}</td><td>${eh(b)}</td></tr>`).join('')}</table></div></section>` : '';
     const related = w.related ? `<p class="t"><a class="mono ul more" href="${w.related[0]}">Related: ${eh(w.related[1])} →</a></p>` : '';
-    const body = `<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><div class="kicker"><i></i><span class="mono">${w.no} · ${eh(w.kind)} · ${w.year}</span></div><h1>${eh(w.title)}</h1><p class="dek">${eh(w.line)}</p></header></div>
+    const body = `<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><h1>${eh(w.title)}</h1><p class="work-detail-meta">${eh(w.kind)} · ${w.year}</p><p class="dek">${eh(w.line)}</p></header></div>
 ${w.live ? LIVE[w.live].html() : ''}${(w.images || []).map(figure).join('\n')}${still}
 <section class="wrap block"><h2>About</h2>${w.about.map((p) => `<p class="t">${eh(p)}</p>`).join('')}${related}</section>
 ${table}
@@ -91,12 +91,11 @@ pages.push(...workPages());
 
 const mailto = email ? `mailto:${email}` : 'mailto:set-SITE_EMAIL@invalid';
 if (!email) console.warn('warning: SITE_EMAIL is not set; the Email link is a placeholder.');
-const nav = (active) => site.nav.map((n) => `<a href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+const nav = (active) => site.nav.map((n) => `<a href="${n.href}"${(n.key === active || (n.key === 'work' && ['software', 'design', 'lab', 'systems'].includes(active))) ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
 const more = site.more.map((n) => `<a class="ul" href="${n.href}">${n.label}</a>`).join('');
 const elsewhere = [`<a class="ul" href="${mailto}">Email</a>`, ...site.social.map((s) => `<a class="ul" href="${s.href}" target="_blank" rel="me noopener noreferrer">${s.label} ↗</a>`)].join('');
 
 const outputs = new Map();
-const environment = () => `<div class="env" aria-hidden="true" data-default="${site.environment}" data-compare="${site.compareEnvironments ? '1' : ''}" data-concepts="${attr(JSON.stringify(site.environments))}"><canvas aria-hidden="true"></canvas></div>`;
 const withMail = (b) => b.replace(/\{\{\{mailto\}\}\}/g, mailto).replace(/\{\{\{tools\}\}\}/g, () => renderTools()).replace(/\{\{\{works:(\w+)\}\}\}/g, (_, n) => worksGrid(n));
 for (const { meta, body, file } of pages) {
   if (!meta.path || !meta.title || !meta.description) throw new Error(`${relative(root, file)}: meta needs path, title, description`);
@@ -112,7 +111,7 @@ for (const { meta, body, file } of pages) {
   } else {
     const mast = fill(partial('masthead'), { nav: nav(meta.nav) });
     const foot = fill(partial('footer'), { elsewhere, more });
-    html = `<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n${head}\n</head>\n<body${meta.path === '/' ? ' class="has-env-hero"' : ''}>\n${environment()}\n${meta.progress ? '<div class="progress" id="progress" aria-hidden="true"></div>\n' : ''}${mast}\n<main id="main" tabindex="-1">\n${withMail(body.trim())}\n</main>\n${foot}\n${[...(meta.scripts || []), '/assets/js/environment.js'].map((u) => `<script src="${u}" defer></script>`).join('\n')}\n</body>\n</html>\n`;
+    html = `<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n${head}\n</head>\n<body${meta.path === '/' ? ' class="has-env-hero"' : ''}>\n${meta.progress ? '<div class="progress" id="progress" aria-hidden="true"></div>\n' : ''}${mast}\n<main id="main" tabindex="-1">\n${withMail(body.trim())}\n</main>\n${foot}\n${[...(meta.scripts || [])].map((u) => `<script src="${u}" defer></script>`).join('\n')}\n</body>\n</html>\n`;
   }
   outputs.set(meta.path.endsWith('/') ? meta.path + 'index.html' : meta.path, html);
 }

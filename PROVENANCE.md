@@ -19,6 +19,13 @@ The path tracer's sources are kept with the working files, outside this reposito
 "Original" means made for Joshua de Freitas with AI assistance (code written with Claude). Whether and how
 copyright attaches to AI-assisted work depends on jurisdiction.
 
+## Plates (`assets/studio`)
+
+The hall, the impeller, the turned flange and the obsidian block are original scenes modelled by script and
+rendered in Blender 4.1.1 (Cycles, OpenImageDenoise). The background of every page (`assets/js/field.js`) is an
+original shader. None uses a photograph, downloaded model or texture, or generative-image model. The quotation in the
+footer is from Adam Ferguson, *An Essay on the History of Civil Society* (1767), which is in the public domain.
+
 ## Data
 
 pytest is open-source software by its contributors (MIT licence). The figures use only its file-to-file

@@ -6,6 +6,7 @@
 <title>One defector — Joshua de Freitas</title>
 <meta name="description" content="A grid of players, one of whom stops cooperating. By Joshua de Freitas: what it shows and how it was made.">
 <meta name="author" content="Joshua de Freitas">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f5f2eb">
 <link rel="canonical" href="https://joshuadefreitas.github.io/design/defector/">
 <meta property="og:type" content="website">
@@ -20,29 +21,26 @@
 <meta name="twitter:title" content="One defector — Joshua de Freitas">
 <meta name="twitter:description" content="A grid of players, one of whom stops cooperating. By Joshua de Freitas: what it shows and how it was made.">
 <meta name="twitter:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
-<link rel="icon" type="image/svg+xml" href="/assets/emblem.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 
 <script src="/assets/js/theme.js"></script>
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/journal.css">
 
 
 </head>
 <body>
-<div class="env" aria-hidden="true" data-default="journey" data-compare="" data-concepts="{&quot;ink&quot;:&quot;Living ink&quot;,&quot;swarm&quot;:&quot;Nocturne&quot;,&quot;textile&quot;:&quot;Kuro textile&quot;,&quot;void&quot;:&quot;The void&quot;}"><canvas aria-hidden="true"></canvas></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
   <a class="wordmark" href="/">Joshua de Freitas</a>
-  <nav aria-label="Primary"><a href="/software/">Software</a><a href="/design/" aria-current="page">Design</a><a href="/tools/">Lab</a><a href="/writing/">Essays</a><a href="/about/">About</a></nav>
+  <nav aria-label="Primary"><a href="/work/" aria-current="page">Work</a><a href="/writing/">Knowledge</a><a href="/about/">About</a></nav>
   <button class="theme" id="theme" type="button" aria-label="Switch to the dark theme">Dark</button>
 </div></header>
 
 <main id="main" tabindex="-1">
-<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><div class="kicker"><i></i><span class="mono">03 · Playable model · 2026</span></div><h1>One defector</h1><p class="dek">A grid of players, one of whom stops cooperating.</p></header></div>
+<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><h1>One defector</h1><p class="work-detail-meta">Playable model · 2026</p><p class="dek">A grid of players, one of whom stops cooperating.</p></header></div>
 <section class="instrument stage" aria-labelledby="d-h">
   <div class="head"><h2 id="d-h">One defector</h2><div><p class="say">Nowak and May’s spatial prisoner’s dilemma. Everyone copies their most successful neighbour. One player begins by defecting.</p></div></div>
   <div class="board"><canvas id="defector" role="img" aria-label="A square grid of players. Starting from a single defector, symmetric patterns of defection and cooperation spread outward. The line below reports the generation and the share cooperating."></canvas><noscript><img src="/assets/art/defector-s.webp" alt="The pattern after many generations, with recent defectors raised in green."></noscript></div>
@@ -55,15 +53,15 @@
 <section class="wrap block"><h2>Source and method</h2><p class="t">M. A. Nowak and R. M. May, “Evolutionary games and spatial chaos”, Nature 359 (1992), 826–829.</p><p class="s2">assets/js/defector.js; the still was rendered with a small path tracer written for this site’s artwork.</p></section>
 <nav class="wrap contact-list" aria-label="Next piece"><a href="/design/vibrating-plate/"><span class="mono">Next</span><span>Vibrating plate</span></a></nav></div>
 </main>
-<footer class="site"><div class="wrap">
+<footer class="site"><figure class="wrap quote"><blockquote>“The result of human action, but not the execution of any human design.”</blockquote><figcaption>Adam Ferguson, <cite>An Essay on the History of Civil Society</cite>, 1767</figcaption></figure><div class="wrap">
   <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X ↗</a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a></nav>
   <nav aria-label="More"><a class="ul" href="/systems/">Archive</a><a class="ul" href="/contact/">Contact</a></nav>
   <span class="mono">© <span id="year">2026</span> Joshua de Freitas · Madrid</span>
 </div></footer>
+<script src="/assets/js/field.js" defer></script>
 <script src="/assets/js/chladni.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 
 <script src="/assets/js/defector.js" defer></script>
-<script src="/assets/js/environment.js" defer></script>
 </body>
 </html>

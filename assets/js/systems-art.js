@@ -36,7 +36,7 @@
       ctx.globalCompositeOperation = 'source-over';
     }
     ctx.fillStyle = '#0d0f16'; ctx.fillRect(0, 0, W, H);
-    for (i = 0; i < 110; i++) { step(); paint(.3); }
+    for (i = 0; i < 8; i++) { step(); paint(.3); }
     return { frame: function () { step(); paint(.3); }, fps: 30 };
   }
 

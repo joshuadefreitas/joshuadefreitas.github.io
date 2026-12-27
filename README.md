@@ -18,9 +18,7 @@ The contact address is configured locally, not in source: put `{"email": "…"}`
 
 `scripts/arcs.py` redraws the Engineering Workbench arc figure from a model produced by that tool (`src/partials/arcs.html` is its checked-in output).
 
-The background of every page is drawn live by `assets/js/environment.js`. `src/site.json` names the environments
-and the default (`journey`, in which they follow one another). If `"compareEnvironments"` is true the page also offers a
-switch between them (`?env=<name>`), which is for private review only.
+The homepage uses the local hall video and poster in `assets/studio/`; it pauses when reduced motion is requested. The Work index links to the existing software, design, lab and archive pages. Knowledge lives at `/writing/` and includes the draft forecast lesson.
 
 To add a study: put `NAME.webp` and a 900-pixel-wide `NAME-s.webp` in `assets/art/`, add one entry to
 `src/works.json` and run `npm run build`. Sources and rights are recorded in `PROVENANCE.md`.

@@ -4,22 +4,12 @@
   "ogImage": "/assets/img/social-card.png",
   "nav": [
     {
-      "label": "Software",
-      "href": "/software/",
-      "key": "software"
+      "label": "Work",
+      "href": "/work/",
+      "key": "work"
     },
     {
-      "label": "Design",
-      "href": "/design/",
-      "key": "design"
-    },
-    {
-      "label": "Lab",
-      "href": "/tools/",
-      "key": "lab"
-    },
-    {
-      "label": "Essays",
+      "label": "Knowledge",
       "href": "/writing/",
       "key": "writing"
     },

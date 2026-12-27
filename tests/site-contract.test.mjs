@@ -9,7 +9,7 @@ import { parseHTML, textContent } from "./lib/html.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const origin = "https://joshuadefreitas.github.io";
-const pages = ["/", "/software/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/", "/design/", "/design/dependencies/", "/design/order-of-addition/", "/design/defector/", "/design/vibrating-plate/", "/design/vintages/", "/design/materials/"];
+const pages = ["/", "/work/", "/writing/what-is-a-forecast-worth/", "/software/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/", "/design/", "/design/dependencies/", "/design/order-of-addition/", "/design/defector/", "/design/vibrating-plate/", "/design/vintages/", "/design/materials/"];
 const pageFile = (url) => url === "/" ? path.join(root, "index.html") : path.join(root, url.slice(1), "index.html");
 const pagePath = (url) => url === "/" ? "/index.html" : `${url}index.html`;
 const existingPages = () => pages.filter((url) => existsSync(pageFile(url)));
@@ -188,5 +188,5 @@ test("design studies: every artwork file is listed, every listed file exists, an
   for (const name of readdirSync(path.join(root, "assets/art"))) assert.ok(listed.has(name), `assets/art/${name} is not listed in src/works.json`);
   for (const name of listed) assert.ok(existsSync(path.join(root, "assets/art", name)), `missing assets/art/${name}`);
   const home = read(path.join(root, "index.html"));
-  assert.match(home, /class="env" aria-hidden="true"[^>]*><canvas /); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); for (const url of existingPages()) assert.ok(!/data engineer/i.test(page(url).source), `${url}: the identity is engineer`); assert.match(read(path.join(root, "assets/css/site.css")), /\.env-controls\.wide\{left:10px/, "the lone Pause button stays small on phones"); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
+  assert.match(home, /Making sense of life’s shenanigans\./); assert.match(home, /<img[^>]*src="\/assets\/studio\/hall\.jpg"[^>]*alt="[^"]+"/); assert.ok(!home.includes("<video"), "the hall is a still plate"); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); for (const url of existingPages()) assert.ok(!/data engineer/i.test(page(url).source), `${url}: the identity is engineer`); assert.match(read(path.join(root, "assets/css/site.css")), /\.env-controls\.wide\{left:10px/, "the lone Pause button stays small on phones"); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
 });
