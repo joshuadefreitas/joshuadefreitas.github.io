@@ -22,3 +22,13 @@ The homepage uses the local hall video and poster in `assets/studio/`; it pauses
 
 To add a study: put `NAME.webp` and a 900-pixel-wide `NAME-s.webp` in `assets/art/`, add one entry to
 `src/works.json` and run `npm run build`. Sources and rights are recorded in `PROVENANCE.md`.
+
+## Status and check
+
+**Status:** active.
+
+```sh
+npm test
+```
+
+29 December 2026: 14 tests passed. It failed, as it should, with the page title emptied. `npm run build:check` also passed (21 files current). `npm run qa` (browser) and `npm run release:check` were not run.
