@@ -1,4 +1,4 @@
-/* The home page's instruments: Madrid time, the engraved dial, the plate's depth and the forecast fan. */
+/* The home page's instruments: Madrid time, the plate's depth and the forecast fan with its count. */
 (function () {
   var still = matchMedia('(prefers-reduced-motion: reduce)');
   var clock = document.getElementById('clock');
@@ -10,11 +10,10 @@
     };
     tick(); setInterval(tick, still.matches ? 30000 : 1000);
   }
-  var dial = document.getElementById('dial-ring'), plate = document.querySelector('.plate-main img'), queued = false;
+  var plate = document.querySelector('.plate-main img'), queued = false;
   function move() {
     queued = false;
     if (still.matches) return;
-    if (dial) dial.style.transform = 'rotate(' + (scrollY * 0.12) + 'deg)';
     if (plate) {
       var r = plate.parentNode.getBoundingClientRect();
       var k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight));
@@ -26,67 +25,102 @@
 
   var canvas = document.getElementById('fan');
   if (!canvas) return;
-  var ctx = canvas.getContext('2d'), phi = document.getElementById('fan-phi'), sig = document.getElementById('fan-sigma');
-  var button = document.getElementById('fan-draw'), out = document.getElementById('fan-out');
-  var PAST = 72, AHEAD = 36, seed = 11, shocks = [], future = null, hover = -1;
+  var $ = function (id) { return document.getElementById(id); };
+  var ctx = canvas.getContext('2d'), phi = $('fan-phi'), sig = $('fan-sigma'), hor = $('fan-h-in');
+  var out = $('fan-out'), say = $('fan-score');
+  var PAST = 72, seed = 11, shocks = [], future = null, hover = -1, outcomes = [], EDGE = 28;
+  var Z = { 50: 0.6745, 80: 1.2816, 95: 1.96 }, draws = 0, hits = { 50: 0, 80: 0, 95: 0 };
   function rand() { seed = (seed * 48271) % 2147483647; return seed / 2147483647; }
   function normal() { return Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand()); }
   for (var i = 0; i < PAST; i++) shocks.push(normal());
-  function series() {
-    var x = 0, p = phi.value / 100, s = sig.value / 100, past = [];
+  // AR(1): the observed series, then the forecast mean and spread for each step ahead.
+  function model() {
+    var p = phi.value / 100, s = sig.value / 100, h = +hor.value, x = 0, past = [], mean = [], sd = [], v = 0;
     for (var i = 0; i < PAST; i++) { x = p * x + s * shocks[i]; past.push(x); }
-    return { p: p, s: s, past: past };
+    for (var k = 1; k <= h; k++) { v += Math.pow(p, 2 * (k - 1)); x *= p; mean.push(x); sd.push(s * Math.sqrt(v)); }
+    return { p: p, s: s, h: h, past: past, mean: mean, sd: sd };
   }
-  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function css(name) { return getComputedStyle(canvas).getPropertyValue(name).trim(); }
   function draw() {
-    var m = series(), w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(w * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
+    var m = model(), w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(devicePixelRatio || 1, 2), H = m.h;
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
     ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h);
-    var left = 34, n = PAST + AHEAD;
-    var X = function (i) { return left + (w - left - 8) * i / (n - 1); };
-    var Y = function (v) { return h / 2 - 10 - v * (h / 2 - 26) / 3.2; };
-    var ink = css('--ink'), ink3 = css('--ink3'), gold = css('--gold'), rule = css('--rule');
+    var left = 34, n = PAST + H;
+    var max = 3.2;
+    m.past.concat(future || [], outcomes).forEach(function (v) { max = Math.max(max, Math.abs(v) + 0.2); });
+    m.sd.forEach(function (v, i) { max = Math.max(max, Math.abs(m.mean[i]) + 1.96 * v + 0.2); });
+    var X = function (i) { return left + (w - left - EDGE) * i / (n - 1); };
+    var Y = function (v) { return h / 2 - 10 - v * (h / 2 - 26) / max; };
+    var ink = css('--ink'), ink3 = css('--ink3'), band = css('--silver'), rule = css('--rule'), red = css('--accent');
     ctx.font = '11px "DM Mono", monospace'; ctx.fillStyle = ink3; ctx.strokeStyle = rule; ctx.lineWidth = 1;
-    for (var v = -3; v <= 3; v++) { ctx.beginPath(); ctx.moveTo(left, Y(v)); ctx.lineTo(w - 8, Y(v)); ctx.stroke(); ctx.fillText((v > 0 ? '+' : v < 0 ? '' : ' ') + v, 4, Y(v) + 4); }
-    ctx.fillText('observed', X(0), h - 6); ctx.fillText('forecast', X(PAST) + 6, h - 6);
-    var mean = [], sd = [], x = m.past[PAST - 1], vsum = 0;
-    for (var k = 1; k <= AHEAD; k++) { vsum += Math.pow(m.p, 2 * (k - 1)); x *= m.p; mean.push(x); sd.push(m.s * Math.sqrt(vsum)); }
-    [[1.96, 0.16], [1.2816, 0.24], [0.6745, 0.36]].forEach(function (b) {
-      ctx.globalAlpha = b[1]; ctx.fillStyle = gold; ctx.beginPath(); ctx.moveTo(X(PAST - 1), Y(m.past[PAST - 1]));
-      for (var i = 0; i < AHEAD; i++) ctx.lineTo(X(PAST + i), Y(mean[i] + b[0] * sd[i]));
-      for (var j = AHEAD - 1; j >= 0; j--) ctx.lineTo(X(PAST + j), Y(mean[j] - b[0] * sd[j]));
+    for (var g = -Math.floor(max); g <= Math.floor(max); g++) { ctx.beginPath(); ctx.moveTo(left, Y(g)); ctx.lineTo(w - EDGE, Y(g)); ctx.stroke(); ctx.fillText((g > 0 ? '+' : g < 0 ? '' : ' ') + g, 4, Y(g) + 4); }
+    ctx.fillText('observed', X(0), h - 6); ctx.fillText('forecast', Math.min(X(PAST) + 6, w - 62), h - 6);
+    [[95, 0.14], [80, 0.22], [50, 0.34]].forEach(function (b) {
+      ctx.globalAlpha = b[1]; ctx.fillStyle = band; ctx.beginPath(); ctx.moveTo(X(PAST - 1), Y(m.past[PAST - 1]));
+      for (var i = 0; i < H; i++) ctx.lineTo(X(PAST + i), Y(m.mean[i] + Z[b[0]] * m.sd[i]));
+      for (var j = H - 1; j >= 0; j--) ctx.lineTo(X(PAST + j), Y(m.mean[j] - Z[b[0]] * m.sd[j]));
       ctx.closePath(); ctx.fill();
     });
     ctx.globalAlpha = 1; ctx.lineJoin = 'round';
-    function path(values, start) { ctx.beginPath(); values.forEach(function (v, i) { var f = i ? 'lineTo' : 'moveTo'; ctx[f](X(start + i), Y(v)); }); ctx.stroke(); }
+    function path(values, start) { ctx.beginPath(); values.forEach(function (v, i) { ctx[i ? 'lineTo' : 'moveTo'](X(start + i), Y(v)); }); ctx.stroke(); }
     ctx.strokeStyle = ink; ctx.lineWidth = 2; path(m.past, 0);
-    ctx.setLineDash([5, 4]); ctx.strokeStyle = gold; path([m.past[PAST - 1]].concat(mean), PAST - 1); ctx.setLineDash([]);
-    ctx.strokeStyle = ink3; ctx.beginPath(); ctx.moveTo(X(PAST - 1), 8); ctx.lineTo(X(PAST - 1), h - 20); ctx.stroke();
-    if (future) {
-      var y = m.past[PAST - 1], inside = 0, got = [y];
-      for (var t = 0; t < AHEAD; t++) { y = m.p * y + m.s * future[t]; got.push(y); if (Math.abs(y - mean[t]) <= 1.2816 * sd[t]) inside++; }
-      ctx.strokeStyle = ink; ctx.lineWidth = 1.5; path(got, PAST - 1);
-      out.textContent = inside + ' of ' + AHEAD + ' outcomes fell inside the 80% band.';
-    }
-    if (hover >= PAST) {
-      var q = hover - PAST;
-      ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(hover), 8); ctx.lineTo(X(hover), h - 20); ctx.stroke();
-      out.textContent = (q + 1) + ' steps ahead: centre ' + mean[q].toFixed(2) + ', 80% between ' + (mean[q] - 1.2816 * sd[q]).toFixed(2) + ' and ' + (mean[q] + 1.2816 * sd[q]).toFixed(2) + '.';
-    }
-    document.getElementById('fan-phi-o').textContent = m.p.toFixed(2);
-    document.getElementById('fan-sigma-o').textContent = m.s.toFixed(2);
+    ctx.setLineDash([7, 3]); ctx.strokeStyle = red; path([m.past[PAST - 1]].concat(m.mean), PAST - 1); ctx.setLineDash([]);
+    ctx.strokeStyle = ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(PAST - 1), 8); ctx.lineTo(X(PAST - 1), h - 20); ctx.stroke();
+    if (future) { ctx.strokeStyle = ink3; ctx.lineWidth = 1; path(future, PAST - 1); }
+    // Outcomes at the horizon, beside the range: a white dot held, a larger red cross missed.
+    var held = Z[95] * m.sd[H - 1], mid = m.mean[H - 1];
+    [false, true].forEach(function (missed) {
+      outcomes.forEach(function (y, k) {
+        if ((Math.abs(y - mid) > held) !== missed) return;
+        var x = X(n - 1) + 5 + (k % 5) * 4.5, v = Y(y);
+        ctx.beginPath();
+        if (!missed) { ctx.fillStyle = ink; ctx.arc(x, v, 1.8, 0, 2 * Math.PI); ctx.fill(); return; }
+        ctx.strokeStyle = red; ctx.lineWidth = 2; ctx.moveTo(x - 4, v - 4); ctx.lineTo(x + 4, v + 4); ctx.moveTo(x + 4, v - 4); ctx.lineTo(x - 4, v + 4); ctx.stroke();
+      });
+    });
+    if (hover >= 0) { ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(PAST + hover), 8); ctx.lineTo(X(PAST + hover), h - 20); ctx.stroke(); }
+    $('fan-phi-o').textContent = m.p.toFixed(2);
+    $('fan-sigma-o').textContent = m.s.toFixed(2);
+    $('fan-h-o').textContent = H;
   }
-  function reset() { future = null; out.textContent = ''; draw(); }
-  phi.addEventListener('input', reset); sig.addEventListener('input', reset);
-  button.addEventListener('click', function () { future = []; for (var i = 0; i < AHEAD; i++) future.push(normal()); hover = -1; draw(); });
-  canvas.addEventListener('pointermove', function (e) {
-    var r = canvas.getBoundingClientRect();
-    hover = Math.round((e.clientX - r.left - 34) / (r.width - 42) * (PAST + AHEAD - 1));
-    if (hover > PAST + AHEAD - 1) hover = PAST + AHEAD - 1;
+  function read(step) {
+    var m = model();
+    hover = Math.max(-1, Math.min(m.h - 1, step));
+    out.textContent = hover < 0 ? '' : (hover + 1) + (hover ? ' steps' : ' step') + ' ahead: centre ' + m.mean[hover].toFixed(2) + ', 80% between ' + (m.mean[hover] - Z[80] * m.sd[hover]).toFixed(2) + ' and ' + (m.mean[hover] + Z[80] * m.sd[hover]).toFixed(2) + '.';
     draw();
+  }
+  function score() {
+    [50, 80, 95].forEach(function (l) { $('cov' + l).textContent = draws ? Math.round(hits[l] / draws * 100) + '%' : '–'; });
+    [].forEach.call(document.querySelectorAll('.n-draws'), function (el) { el.textContent = draws; });
+    say.textContent = !draws ? 'Nothing drawn yet.' : draws < 30 ? 'Too few draws to judge the bands. Draw a hundred.' : 'Over ' + draws + ' draws the 80% band held ' + Math.round(hits[80] / draws * 100) + '%. ' + (draws - hits[95]) + ' missed the 95% range.';
+  }
+  function sample(count) {
+    var m = model(), end = m.h - 1;
+    for (var k = 0; k < count; k++) {
+      var y = m.past[PAST - 1], got = [y];
+      for (var t = 0; t < m.h; t++) { y = m.p * y + m.s * normal(); got.push(y); }
+      draws++;
+      [50, 80, 95].forEach(function (l) { if (Math.abs(y - m.mean[end]) <= Z[l] * m.sd[end]) hits[l]++; });
+      future = got; outcomes.push(y); if (outcomes.length > 500) outcomes.shift();
+    }
+    score(); draw();
+  }
+  // The count belongs to one model: changing a setting starts it again.
+  function reset() { future = null; outcomes = []; hover = -1; draws = 0; hits = { 50: 0, 80: 0, 95: 0 }; out.textContent = ''; score(); draw(); }
+  [phi, sig, hor].forEach(function (el) { el.addEventListener('input', reset); });
+  $('fan-draw').addEventListener('click', function () { sample(1); });
+  $('fan-many').addEventListener('click', function () { sample(100); });
+  $('fan-reset').addEventListener('click', reset);
+  canvas.addEventListener('pointermove', function (e) {
+    var r = canvas.getBoundingClientRect(), n = PAST + +hor.value;
+    read(Math.round((e.clientX - r.left - 34) / (r.width - 34 - EDGE) * (n - 1)) - PAST);
   });
-  canvas.addEventListener('pointerleave', function () { hover = -1; if (!future) out.textContent = ''; draw(); });
+  canvas.addEventListener('pointerleave', function () { read(-1); });
+  canvas.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); read(Math.max(0, hover + (e.key === 'ArrowRight' ? 1 : -1)));
+  });
   addEventListener('resize', draw);
-  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   draw(); if (document.fonts) document.fonts.ready.then(draw);
 })();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,9 @@
 <meta name="description" content="852 imports an early version of Workbench recorded between 206 files of pytest, built as a structure you could walk past. By Joshua de Freitas: what it shows and how it was made.">
 <meta name="author" content="Joshua de Freitas">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f5f2eb">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://joshuadefreitas.github.io/design/dependencies/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Joshua de Freitas">
@@ -15,7 +17,7 @@
 <meta property="og:description" content="852 imports an early version of Workbench recorded between 206 files of pytest, built as a structure you could walk past. By Joshua de Freitas: what it shows and how it was made.">
 <meta property="og:url" content="https://joshuadefreitas.github.io/design/dependencies/">
 <meta property="og:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
-<meta property="og:image:alt" content="Joshua de Freitas. Software, design, complex systems, and whatever else seemed like a good idea at the time.">
+<meta property="og:image:alt" content="Joshua de Freitas. Making sense of life’s shenanigans.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dependencies — Joshua de Freitas">
@@ -25,7 +27,7 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 
-<script src="/assets/js/theme.js"></script>
+<noscript><style>.strip span:last-child,.plate-toggle,.fan-instr,.road label,.road input,.sys-art,.parts,.system-readout,#d-controls,#defector,#d-readout,#o-again,#plate,.instrument canvas{display:none!important}.inst{grid-template-columns:minmax(0,1fr)!important}.board{aspect-ratio:auto}section.instrument[aria-labelledby=d-h]{display:none}</style></noscript>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/journal.css">
 
@@ -35,25 +37,23 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
   <a class="wordmark" href="/">Joshua de Freitas</a>
-  <nav aria-label="Primary"><a href="/work/" aria-current="page">Work</a><a href="/writing/">Knowledge</a><a href="/about/">About</a></nav>
-  <button class="theme" id="theme" type="button" aria-label="Switch to the dark theme">Dark</button>
+  <nav aria-label="Primary"><a href="/software/#sekiya">Sekiya</a><a href="/design/#veceryl">Veceryl</a><a href="/software/">Software</a><a href="/work/" aria-current="page">Work</a><a href="/writing/">Knowledge</a><a href="/about/">About</a></nav>
 </div></header>
 
 <main id="main" tabindex="-1">
-<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><h1>Dependencies</h1><p class="work-detail-meta">Rendered · 2026</p><p class="dek">852 imports an early version of Workbench recorded between 206 files of pytest, built as a structure you could walk past.</p></header></div>
-<figure class="full"><picture><source media="(max-width:880px)" srcset="/assets/art/dependencies-tall-s.webp 900w, /assets/art/dependencies-tall.webp 1600w" sizes="100vw"><img src="/assets/art/dependencies-wide-s.webp" srcset="/assets/art/dependencies-wide-s.webp 900w, /assets/art/dependencies-wide.webp 2400w" sizes="100vw" width="2400" height="1500" alt="Rendered image. Hundreds of thin acid-green arcs and a smaller group of silver ones rise from a long dark base in a hazy concrete hall, reflected in a wet floor." fetchpriority="high"></picture><figcaption class="wrap"><span class="mono">The whole model, seen from the end that holds the tests. Every silver arc stays inside pytest’s own source package; the model records no import from one test file to another.</span></figcaption></figure>
-<figure class="full"><img src="/assets/art/dependencies-detail-s.webp" srcset="/assets/art/dependencies-detail-s.webp 900w, /assets/art/dependencies-detail.webp 2200w" sizes="100vw" width="2200" height="1500" alt="Rendered close-up. Silver and green arcs spring from a row of small square pins; one pin stands far taller than the rest." loading="lazy" decoding="async"><figcaption class="wrap"><span class="mono">The tallest pin marks the file with the most connections, 164 imports. Its arcs meet just behind it.</span></figcaption></figure>
-<section class="wrap block"><h2>About</h2><p class="t">Engineering Workbench reads a repository without running it and records what imports what. The Workbench page draws that record flat. This is the same file, built in three dimensions.</p><p class="t">Nothing is added for effect: the haze, the light and the concrete are the room; every arc and pin is data.</p></section>
-<section class="wrap block"><h2>What it encodes</h2><div class="scroll" role="region" aria-label="Table: what the picture encodes" tabindex="0"><table class="checked"><tr><th>In the picture</th><th>Meaning</th></tr><tr><td>Place along the base</td><td>A file’s position in the model, grouped by package</td></tr><tr><td>Height of a pin</td><td>How many imports start or end at that file</td></tr><tr><td>An arc</td><td>One import, from one file to another; taller when the two sit further apart</td></tr><tr><td>Acid green</td><td>The import crosses a package boundary (437 of them)</td></tr><tr><td>Silver</td><td>The import stays inside its package (415)</td></tr><tr><td>Lean</td><td>Green arcs lean away, silver arcs toward you, more when longer</td></tr></table></div></section>
-<section class="wrap block"><h2>Source and method</h2><p class="t">pytest, November 2026, as read by an early version of Engineering Workbench. A later check attributes about 3% of the imports differently. pytest is open-source software by its own contributors.</p><p class="s2">Blender 4.1.1, Cycles. The scene is generated by scripts/art/dependencies.py from the same file the page draws.</p></section>
+<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/"><span class="ar">←</span> Design</a><h1>Dependencies</h1><p class="work-detail-meta">Rendered · 2026</p><p class="dek">852 imports an early version of Workbench recorded between 206 files of pytest, built as a structure you could walk past.</p></header></div>
+<figure class="full"><picture><source media="(max-width:880px)" srcset="/assets/art-red/dependencies-tall-s.webp 900w, /assets/art-red/dependencies-tall.webp 1600w" sizes="100vw"><img src="/assets/art-red/dependencies-wide-s.webp" srcset="/assets/art-red/dependencies-wide-s.webp 900w, /assets/art-red/dependencies-wide.webp 2400w" sizes="100vw" width="2400" height="1500" alt="Rendered image. Hundreds of thin blood-red arcs and a smaller group of silver ones rise from a long dark base in a hazy concrete hall, reflected in a wet floor." fetchpriority="high"></picture><figcaption class="wrap"><span class="mono">The whole model, seen from the end that holds the tests. Every silver arc stays inside pytest’s own source package; the model records no import from one test file to another.</span></figcaption></figure>
+<figure class="full"><img src="/assets/art-red/dependencies-detail-s.webp" srcset="/assets/art-red/dependencies-detail-s.webp 900w, /assets/art-red/dependencies-detail.webp 2200w" sizes="100vw" width="2200" height="1500" alt="Rendered close-up. Silver and red arcs spring from a row of small square pins; one pin stands far taller than the rest." loading="lazy" decoding="async"><figcaption class="wrap"><span class="mono">The tallest pin marks the file with the most connections, 164 imports. Its arcs meet just behind it.</span></figcaption></figure>
+<div class="paper band-pad"><section class="wrap block"><h2>About</h2><p class="t">Engineering Workbench reads a repository without running it and records what imports what. This is that record, built in three dimensions.</p><p class="t">Nothing is added for effect: the haze, the light and the concrete are the room; every arc and pin is data.</p></section>
+<section class="wrap block"><h2>What it encodes</h2><div class="scroll" role="region" aria-label="Table: what the picture encodes" tabindex="0"><table class="checked"><tr><th>In the picture</th><th>Meaning</th></tr><tr><td>Place along the base</td><td>A file’s position in the model, grouped by package</td></tr><tr><td>Height of a pin</td><td>How many imports start or end at that file</td></tr><tr><td>An arc</td><td>One import, from one file to another; taller when the two sit further apart</td></tr><tr><td>Red</td><td>The import crosses a package boundary (437 of them)</td></tr><tr><td>Silver</td><td>The import stays inside its package (415)</td></tr><tr><td>Lean</td><td>Red arcs lean away, silver arcs toward you, more when longer</td></tr></table></div></section>
+<section class="wrap block"><h2>Source and method</h2><p class="t">pytest, November 2026, as read by an early version of Engineering Workbench. A later check attributes about 3% of the imports differently. pytest is open-source software by its own contributors.</p><p class="s2">Blender 4.1.1, Cycles. The scene is generated by scripts/art/dependencies.py from the same file the page draws.</p></section></div>
 <nav class="wrap contact-list" aria-label="Next piece"><a href="/design/order-of-addition/"><span class="mono">Next</span><span>Order of addition</span></a></nav></div>
 </main>
 <footer class="site"><figure class="wrap quote"><blockquote>“The result of human action, but not the execution of any human design.”</blockquote><figcaption>Adam Ferguson, <cite>An Essay on the History of Civil Society</cite>, 1767</figcaption></figure><div class="wrap">
-  <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X ↗</a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a></nav>
+  <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub <span class="ar">↗</span></a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn <span class="ar">↗</span></a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X <span class="ar">↗</span></a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram <span class="ar">↗</span></a></nav>
   <nav aria-label="More"><a class="ul" href="/systems/">Archive</a><a class="ul" href="/contact/">Contact</a></nav>
   <span class="mono">© <span id="year">2026</span> Joshua de Freitas · Madrid</span>
 </div></footer>
-<script src="/assets/js/field.js" defer></script>
 <script src="/assets/js/chladni.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 

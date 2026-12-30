@@ -51,7 +51,7 @@ function token(css, selector, name) { return block(css, selector).match(new RegE
 
 test("all required built pages and release files exist", () => {
   for (const url of pages) assert.ok(existsSync(pageFile(url)), `missing built page ${pagePath(url)}`);
-  for (const file of ["404.html", "robots.txt", "sitemap.xml", "writing/the-agent-is-not-the-model.html", "assets/css/site.css", "assets/js/theme.js", "assets/js/chladni.js", "assets/js/site.js"]) assert.ok(existsSync(path.join(root, file)), `missing ${file}`);
+  for (const file of ["404.html", "robots.txt", "sitemap.xml", "writing/the-agent-is-not-the-model.html", "assets/css/site.css", "assets/js/chladni.js", "assets/js/site.js"]) assert.ok(existsSync(path.join(root, file)), `missing ${file}`);
 });
 
 test("pages have semantic document, metadata, and accessibility basics", () => {
@@ -136,16 +136,22 @@ test("sitemap and robots cover the release and 404 is noindex", () => {
   assert.ok(/<meta\b[^>]*(?:name=["']robots["'][^>]*content=["'][^"']*noindex|content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots)/i.test(read(notFound)), "404 lacks noindex");
 });
 
-test("CSS fonts, theme contracts, motion contracts and contrast meet release requirements", () => {
+test("CSS fonts, colour tokens, motion contracts and contrast meet release requirements", () => {
   const file = path.join(root, "assets/css/site.css"); if (!existsSync(file)) return;
   const css = read(file);
   for (const font of ["newsreader-var", "newsreader-italic-var", "inter-var", "dm-mono-400"]) { const match = css.match(new RegExp(`@font-face[\\s\\S]*?src:\\s*url\\(\\s*["']?([^"')\\s]*${font}[^"')\\s]*)`, "i")); assert.ok(match, `font-face missing ${font}`); const bytes = readFileSync(path.join(root, match[1].replace(/^\//, "").split(/[?#]/)[0])); assert.equal(bytes.subarray(0, 4).toString(), "wOF2", `${font} is not woff2`); assert.match(match[0], /font-display\s*:/i, `${font} lacks font-display`); }
   assert.match(css, /@view-transition/i); assert.match(css, /prefers-reduced-motion/i); assert.match(css, /:focus-visible/i);
-  assert.match(css, /\[data-theme=["']dark["']\]/i); assert.match(css, /@media[^{]*prefers-color-scheme:\s*dark[\s\S]*?:root:not\(\[data-theme=["']light["']\]\)/i);
-  const themes = [[":root", "light"], ["[data-theme=\"dark\"]", "dark"]];
   const rows = [];
-  for (const [selector, name] of themes) { const bg = parseColor(token(css, selector, "bg")); assert.ok(bg, `${name}: --bg must be hex/rgba`); for (const [ink, min] of [["ink", 7], ["ink2", 7], ["ink3", 4.5], ["cobalt", 4.5]]) { const value = parseColor(token(css, selector, ink)); assert.ok(value, `${name}: --${ink} must be hex/rgba`); const r = ratio(value, bg); rows.push(`${name} ${ink} ${r.toFixed(2)}:1`); assert.ok(r >= min, `${name}: --${ink} ${r.toFixed(2)}:1 is below ${min}:1`); } }
+  for (const name of ["bg", "bg2"]) { const bg = parseColor(token(css, ":root", name)); assert.ok(bg, `--${name} must be hex/rgba`); for (const [ink, min] of [["ink", 7], ["ink2", 7], ["soft", 7], ["ink3", 4.5], ["cobalt", 4.5], ["accent-text", 4.5], ["accent", 3]]) { const value = parseColor(token(css, ":root", ink)); assert.ok(value, `--${ink} must be hex/rgba`); const r = ratio(value, bg); rows.push(`--${ink} on --${name} ${r.toFixed(2)}:1`); assert.ok(r >= min, `--${ink} on --${name} ${r.toFixed(2)}:1 is below ${min}:1`); } }
+  const journal = read(path.join(root, "assets/css/journal.css")), paper = ".paper,.tcat:nth-of-type(even),.gal:nth-of-type(even)";
+  assert.equal(token(journal, paper, "bg"), "#ffffff", "white panes are pure white");
+  for (const [ink, min] of [["ink", 7], ["ink2", 7], ["soft", 7], ["ink3", 4.5], ["cobalt", 4.5], ["accent-text", 4.5], ["accent", 4.5]]) { const value = parseColor(token(journal, paper, ink)); assert.ok(value, `white pane: --${ink} must be hex/rgba`); const r = ratio(value, [255, 255, 255, 1]); rows.push(`--${ink} on white ${r.toFixed(2)}:1`); assert.ok(r >= min, `white pane: --${ink} ${r.toFixed(2)}:1 is below ${min}:1`); }
   console.log("contrast\n" + rows.join("\n"));
+});
+
+test("dark only: no light theme, theme toggle or stored theme remains", () => {
+  const files = ["assets/css/site.css", "assets/css/journal.css", ...readdirSync(path.join(root, "assets/js")).map((f) => `assets/js/${f}`), ...pages.map((url) => path.relative(root, pageFile(url)))];
+  for (const file of files) assert.ok(!/data-theme|prefers-color-scheme|id="theme"|localStorage\.(?:get|set)Item\('theme'|c5f500|b4f000/i.test(read(path.join(root, file))), `${file}: light theme or lime code`);
 });
 
 test("build is reproducible when its script is available", () => {
@@ -160,7 +166,7 @@ test("release byte budgets are respected", () => {
   // Budget is per page: the JavaScript a page actually loads. The shared scripts stay small; the Systems gallery's page-only scripts get their own, larger allowance.
   for (const url of existingPages()) {
     const html = readFileSync(pageFile(url), "utf8"), srcs = [...html.matchAll(/<script[^>]+src="(\/assets\/js\/[^"]+)"/g)].map((m) => m[1]);
-    const bytes = srcs.reduce((t, f) => t + statSync(path.join(root, f)).size, 0), limit = srcs.some((f) => /systems-art/.test(f)) ? 135_000 : 52_000; // includes the environment shaders and flock (about 29 KB)
+    const bytes = srcs.reduce((t, f) => t + statSync(path.join(root, f)).size, 0), limit = srcs.some((f) => /systems-art/.test(f)) ? 135_000 : 52_000; // the environment shaders and flock (about 29 KB)
     assert.ok(bytes <= limit, `${url}: JS ${bytes} bytes exceeds ${limit}`);
   }
   const images = path.join(root, "assets/img"); if (existsSync(images)) for (const name of readdirSync(images, { recursive: true })) { const file = path.join(images, name); if (statSync(file).isFile()) assert.ok(statSync(file).size <= 400_000, `image exceeds 400 KB: ${path.relative(root, file)}`); }
@@ -185,8 +191,8 @@ test("technology page: every icon exists, every entry has a tier and a note, and
 test("design studies: every artwork file is listed, every listed file exists, and the home page is built", () => {
   const works = JSON.parse(read(path.join(root, "src/works.json")));
   const listed = new Set(works.flatMap((w) => [...(w.images || []), w.poster].filter(Boolean).flatMap((i) => [i.file, i.tall].filter(Boolean))).flatMap((n) => [`${n}.webp`, `${n}-s.webp`]));
-  for (const name of readdirSync(path.join(root, "assets/art"))) assert.ok(listed.has(name), `assets/art/${name} is not listed in src/works.json`);
-  for (const name of listed) assert.ok(existsSync(path.join(root, "assets/art", name)), `missing assets/art/${name}`);
+  for (const name of readdirSync(path.join(root, "assets/art-red"))) assert.ok(listed.has(name), `assets/art/${name} is not listed in src/works.json`);
+  for (const name of listed) assert.ok(existsSync(path.join(root, "assets/art-red", name)), `missing assets/art-red/${name}`);
   const home = read(path.join(root, "index.html"));
-  assert.match(home, /Making sense of life’s shenanigans\./); assert.match(home, /<img[^>]*src="\/assets\/studio\/hall\.jpg"[^>]*alt="[^"]+"/); assert.ok(!home.includes("<video"), "the hall is a still plate"); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); for (const url of existingPages()) assert.ok(!/data engineer/i.test(page(url).source), `${url}: the identity is engineer`); assert.match(read(path.join(root, "assets/css/site.css")), /\.env-controls\.wide\{left:10px/, "the lone Pause button stays small on phones"); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
+  assert.match(home, /Making sense of life’s shenanigans\./); assert.match(home, /<img[^>]*src="\/assets\/studio\/hall-mono\.webp"[^>]*alt="[^"]+"/); assert.ok(!home.includes("<video"), "the hall is a still plate"); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); for (const url of existingPages()) assert.ok(!/data engineer/i.test(page(url).source), `${url}: the identity is engineer`); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
 });

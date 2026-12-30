@@ -10,7 +10,7 @@
   var el = function (id) { return document.getElementById(id); };
   var play = el('d-play'), range = el('d-b'), out = el('d-bv'), readout = el('d-readout');
   // 0 cooperates, 1 defects. Colour: [stayed C, stayed D, just turned D, just turned C]
-  var COL = [[22, 25, 24], [112, 119, 117], [197, 245, 0], [241, 242, 236]];
+  var COL = [[22, 23, 26], [110, 114, 121], [196, 20, 31], [178, 184, 193]];
   var img = ctx.createImageData(N, N);
   canvas.width = N; canvas.height = N;
 

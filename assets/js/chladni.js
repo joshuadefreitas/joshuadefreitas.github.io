@@ -82,7 +82,7 @@
       if (o.pointer) (o.pointerTarget || canvas).addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 3; ty = ((e.clientY - r.top) / r.height - .5) * 3; canvas.dataset.pointer = tx.toFixed(2) + ',' + ty.toFixed(2); });
       raf = requestAnimationFrame(loop);
     }
-    addEventListener('resize', function () { size(); draw(); }); addEventListener('themechange', draw);
+    addEventListener('resize', function () { size(); draw(); });
     report();
     return {
       redraw: draw, ms: function () { return ema; },

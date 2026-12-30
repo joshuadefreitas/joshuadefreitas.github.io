@@ -18,9 +18,9 @@ The contact address is configured locally, not in source: put `{"email": "…"}`
 
 `scripts/arcs.py` redraws the Engineering Workbench arc figure from a model produced by that tool (`src/partials/arcs.html` is its checked-in output).
 
-The homepage uses the local hall video and poster in `assets/studio/`; it pauses when reduced motion is requested. The Work index links to the existing software, design, lab and archive pages. Knowledge lives at `/writing/` and includes the draft forecast lesson.
+The homepage shows the still hall plate from `assets/studio/`. There is no theme toggle: black and white (`.paper`) panes alternate by design. Colours are near-black, white to titanium, and blood red (`--red` for marks, `--red-text` for small text). The Braess figure model is in `assets/js/braess.js`. The Work index links to the existing software, design, lab and archive pages. Knowledge lives at `/writing/` and includes the draft forecast lesson.
 
-To add a study: put `NAME.webp` and a 900-pixel-wide `NAME-s.webp` in `assets/art/`, add one entry to
+To add a study: put `NAME.webp` and a 900-pixel-wide `NAME-s.webp` (neutral, with blood red where the original is lime) in `assets/art-red/`, add one entry to
 `src/works.json` and run `npm run build`. Sources and rights are recorded in `PROVENANCE.md`.
 
 ## Status and check
@@ -31,4 +31,4 @@ To add a study: put `NAME.webp` and a 900-pixel-wide `NAME-s.webp` in `assets/ar
 npm test
 ```
 
-29 December 2026: 14 tests passed. It failed, as it should, with the page title emptied. `npm run build:check` also passed (21 files current). `npm run qa` (browser) and `npm run release:check` were not run.
+Before publishing, also run `npm run build:check`, `npm run release:check` and `npm run qa` (browser).

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,9 @@
 <meta name="description" content="Software, design studies, a home lab and an archive of projects by Joshua de Freitas.">
 <meta name="author" content="Joshua de Freitas">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f5f2eb">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://joshuadefreitas.github.io/work/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Joshua de Freitas">
@@ -15,7 +17,7 @@
 <meta property="og:description" content="Software, design studies, a home lab and an archive of projects by Joshua de Freitas.">
 <meta property="og:url" content="https://joshuadefreitas.github.io/work/">
 <meta property="og:image" content="https://joshuadefreitas.github.io/assets/img/social-card.png">
-<meta property="og:image:alt" content="Joshua de Freitas. Software, design, complex systems, and whatever else seemed like a good idea at the time.">
+<meta property="og:image:alt" content="Joshua de Freitas. Making sense of life’s shenanigans.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Work — Joshua de Freitas">
@@ -25,7 +27,7 @@
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 
-<script src="/assets/js/theme.js"></script>
+<noscript><style>.strip span:last-child,.plate-toggle,.fan-instr,.road label,.road input,.sys-art,.parts,.system-readout,#d-controls,#defector,#d-readout,#o-again,#plate,.instrument canvas{display:none!important}.inst{grid-template-columns:minmax(0,1fr)!important}.board{aspect-ratio:auto}section.instrument[aria-labelledby=d-h]{display:none}</style></noscript>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/journal.css">
 
@@ -35,29 +37,31 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
   <a class="wordmark" href="/">Joshua de Freitas</a>
-  <nav aria-label="Primary"><a href="/work/" aria-current="page">Work</a><a href="/writing/">Knowledge</a><a href="/about/">About</a></nav>
-  <button class="theme" id="theme" type="button" aria-label="Switch to the dark theme">Dark</button>
+  <nav aria-label="Primary"><a href="/software/#sekiya">Sekiya</a><a href="/design/#veceryl">Veceryl</a><a href="/software/">Software</a><a href="/work/" aria-current="page">Work</a><a href="/writing/">Knowledge</a><a href="/about/">About</a></nav>
 </div></header>
 
 <main id="main" tabindex="-1">
 <div class="wrap work-index">
 <header class="journal-intro"><h1>Work</h1><p>Software, computational studies and experiments in form, material and light.</p></header>
-<figure class="work-plate"><img src="/assets/studio/rotor.jpg" width="1600" height="1200" alt="A rendered titanium rotor with swept blades."><figcaption>A study in material and form</figcaption></figure>
-<div class="work-links">
-<a href="/software/"><h2>Software</h2><p>Software, research and experiments in computation.</p><span>Explore →</span></a>
-<a href="/design/"><h2>Design</h2><p>Pictures made with code, from data, mathematics and material.</p><span>Explore →</span></a>
-<a href="/tools/"><h2>Lab and technology</h2><p>The machines and tools behind the work.</p><span>Explore →</span></a>
-<a href="/systems/"><h2>Archive</h2><p>Projects set aside for now, and earlier work.</p><span>Explore →</span></a>
+<figure class="work-plate"><img src="/assets/studio/rotor-mono.webp" width="1600" height="1200" alt="A rendered titanium rotor with swept blades."><figcaption>A study in material and form</figcaption></figure>
 </div>
-<div class="studio-pair"><a href="/software/#sekiya"><img src="/assets/studio/stone.jpg" width="1400" height="1400" loading="lazy" alt="A faceted block of obsidian on a machined plinth."><h2>Sekiya</h2><p>Econometrics and forecasting: energy and compute.</p></a><a href="/design/#veceryl"><img src="/assets/studio/disc.jpg" width="1400" height="1400" loading="lazy" alt="A turned white-gold flange with a fluted face."><h2>Veceryl</h2><p>Art, computation and design.</p></a></div>
+<div class="paper band-pad"><div class="wrap">
+<div class="work-links">
+<a href="/software/"><h2>Software</h2><p>Software, research and experiments in computation.</p><span>Explore <span class="ar">→</span></span></a>
+<a href="/design/"><h2>Design</h2><p>Pictures made with code, from data, mathematics and material.</p><span>Explore <span class="ar">→</span></span></a>
+<a href="/tools/"><h2>Lab and technology</h2><p>The machines and tools behind the work.</p><span>Explore <span class="ar">→</span></span></a>
+<a href="/systems/"><h2>Archive</h2><p>Projects set aside for now, and earlier work.</p><span>Explore <span class="ar">→</span></span></a>
+</div>
+</div></div>
+<div class="wrap">
+<div class="studio-pair"><a href="/software/#sekiya"><img src="/assets/studio/stone-mono.webp" width="1400" height="1400" loading="lazy" alt="A faceted block of obsidian on a machined plinth."><h2>Sekiya</h2><p>Econometrics and forecasting: energy and compute.</p></a><a href="/design/#veceryl"><img src="/assets/studio/disc-mono.webp" width="1400" height="1400" loading="lazy" alt="A turned metal flange with a fluted face."><h2>Veceryl</h2><p>Art, computation and design.</p></a></div>
 </div>
 </main>
 <footer class="site"><figure class="wrap quote"><blockquote>“The result of human action, but not the execution of any human design.”</blockquote><figcaption>Adam Ferguson, <cite>An Essay on the History of Civil Society</cite>, 1767</figcaption></figure><div class="wrap">
-  <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X ↗</a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a></nav>
+  <nav aria-label="Elsewhere"><a class="ul" href="mailto:joshuadefreitas@icloud.com">Email</a><a class="ul" href="https://github.com/joshuadefreitas" target="_blank" rel="me noopener noreferrer">GitHub <span class="ar">↗</span></a><a class="ul" href="https://www.linkedin.com/in/defreitasjoshua/" target="_blank" rel="me noopener noreferrer">LinkedIn <span class="ar">↗</span></a><a class="ul" href="https://x.com/joshuablazed" target="_blank" rel="me noopener noreferrer">X <span class="ar">↗</span></a><a class="ul" href="https://www.instagram.com/joshuablazed/" target="_blank" rel="me noopener noreferrer">Instagram <span class="ar">↗</span></a></nav>
   <nav aria-label="More"><a class="ul" href="/systems/">Archive</a><a class="ul" href="/contact/">Contact</a></nav>
   <span class="mono">© <span id="year">2026</span> Joshua de Freitas · Madrid</span>
 </div></footer>
-<script src="/assets/js/field.js" defer></script>
 <script src="/assets/js/chladni.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
 

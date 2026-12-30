@@ -37,27 +37,27 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect(), W = r.width, H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     var c = canvas.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.fillStyle = '#080909'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#08080a'; c.fillRect(0, 0, W, H);
     var max = 1;
     runs.concat([ordered]).forEach(function (run) { for (var i = 0; i < run.path.length; i++) max = Math.max(max, Math.abs(run.path[i] / ulp)); });
     var left = W * 0.03, right = W * 0.84, mid = H / 2, sy = (H * 0.45) / max, n = N / STEP;
     var X = function (i) { return left + (right - left) * i / n; }, Y = function (v) { return mid - v / ulp * sy; };
-    c.strokeStyle = 'rgba(214,217,215,.38)'; c.lineWidth = 1; c.beginPath(); c.moveTo(left, mid); c.lineTo(W * 0.985, mid); c.stroke();
-    c.strokeStyle = 'rgba(214,217,215,.2)'; c.lineWidth = 0.7;
+    c.strokeStyle = 'rgba(215,218,222,.38)'; c.lineWidth = 1; c.beginPath(); c.moveTo(left, mid); c.lineTo(W * 0.985, mid); c.stroke();
+    c.strokeStyle = 'rgba(215,218,222,.2)'; c.lineWidth = 0.7;
     runs.forEach(function (run) { c.beginPath(); c.moveTo(X(0), Y(0)); for (var i = 1; i <= n; i++) c.lineTo(X(i), Y(run.path[i])); c.stroke(); });
-    c.strokeStyle = '#c5f500'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(X(0), Y(0)); for (var i = 1; i <= n; i++) c.lineTo(X(i), Y(ordered.path[i])); c.stroke();
+    c.strokeStyle = getComputedStyle(canvas).getPropertyValue('--accent').trim(); c.lineWidth = 2.8; c.beginPath(); c.moveTo(X(0), Y(0)); for (var i = 1; i <= n; i++) c.lineTo(X(i), Y(ordered.path[i])); c.stroke();
     // where they land: a count of the final answers
     var bins = {}, top = 1;
     runs.forEach(function (run) { var v = run.sum; bins[v] = (bins[v] || 0) + 1; top = Math.max(top, bins[v]); });
-    c.fillStyle = '#f1f2ec';
+    c.fillStyle = '#f5f5f4';
     Object.keys(bins).forEach(function (v) {
       var y = Y(Number(v) - (runs[0].sum - runs[0].path[n]));
       c.fillRect(right + 10, y - 1.2, (W * 0.985 - right - 10) * bins[v] / top, 2.4);
     });
-    c.fillStyle = '#949a98'; c.font = '11px "DM Mono", ui-monospace, monospace';
+    c.fillStyle = '#9aa0a8'; c.font = '11px "DM Mono", ui-monospace, monospace';
     c.fillText('0', left, mid - 7); c.fillText('+' + Math.round(max) + ' ulp', left, mid - H * 0.45 + 4); c.fillText('−' + Math.round(max) + ' ulp', left, mid + H * 0.45 + 4);
     canvas.dataset.distinct = String(distinct);
-    if (readout) readout.textContent = ORDERS + ' random orders of the same ' + N.toLocaleString('en-GB') + ' numbers gave ' + distinct + ' different answers, from ' + signed(spread[0]) + ' to ' + signed(spread[1]) + ' units in the last place from the 64-bit total. Added smallest first (green), the answer is ' + signed(ordered.end) + '.';
+    if (readout) readout.textContent = ORDERS + ' random orders of the same ' + N.toLocaleString('en-GB') + ' numbers gave ' + distinct + ' different answers, from ' + signed(spread[0]) + ' to ' + signed(spread[1]) + ' units in the last place from the 64-bit total. Added smallest first (the heavy red line), the answer is ' + signed(ordered.end) + '.';
   }
   function signed(v) { var x = Math.round(v * 10) / 10; return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x); }
   compute(); draw();

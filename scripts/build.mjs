@@ -39,9 +39,9 @@ const partial = (n) => readFileSync(join(root, 'src/partials', n + '.html'), 'ut
    (NAME.webp and NAME-s.webp); the build makes its page and places it in the grids. */
 const works = JSON.parse(readFileSync(join(root, 'src/works.json'), 'utf8'));
 const attr = (x) => eh(x).replace(/"/g, '&quot;');
-const srcset = (i) => `/assets/art/${i.file}-s.webp 900w, /assets/art/${i.file}.webp ${i.w}w`;
-const img = (i, { sizes = '100vw', eager = false } = {}) => `<img src="/assets/art/${i.file}-s.webp" srcset="${srcset(i)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${attr(i.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
-const picture = (i, o) => (!i.tall ? img(i, o) : `<picture><source media="(max-width:880px)" srcset="/assets/art/${i.tall}-s.webp 900w, /assets/art/${i.tall}.webp 1600w" sizes="100vw">${img(i, o)}</picture>`);
+const srcset = (i) => `/assets/art-red/${i.file}-s.webp 900w, /assets/art-red/${i.file}.webp ${i.w}w`;
+const img = (i, { sizes = '100vw', eager = false } = {}) => `<img src="/assets/art-red/${i.file}-s.webp" srcset="${srcset(i)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${attr(i.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+const picture = (i, o) => (!i.tall ? img(i, o) : `<picture><source media="(max-width:880px)" srcset="/assets/art-red/${i.tall}-s.webp 900w, /assets/art-red/${i.tall}.webp 1600w" sizes="100vw">${img(i, o)}</picture>`);
 const lead = (w) => w.poster || w.images[0];
 const HOME = [['dependencies', 'w12'], ['order-of-addition', 'w6'], ['defector', 'w6']];
 function worksGrid(which) {
@@ -51,9 +51,9 @@ function worksGrid(which) {
   return '<ul class="works">' + list.map((w) => `<li class="${w.span}"><a href="/design/${w.slug}/"><div class="pic">${img(lead(w), { sizes: sizes[w.span], eager: which === 'all' && w === list[0] })}</div><div class="meta"><${h}>${eh(w.title)}</${h}><span>${eh(w.kind)}</span><p>${eh(w.line)}</p></div></a></li>`).join('') + '</ul>';
 }
 const LIVE = {
-  order: { scripts: ['/assets/js/order.js'], html: () => `<section class="instrument" aria-label="Live computation"><canvas id="order" class="order" role="img" aria-label="Running sums of the same numbers in many orders, fanning out from zero. The line below reports how many different answers resulted."></canvas><noscript><img src="/assets/art/order-of-addition-s.webp" alt="Running sums of the same numbers in many orders, fanning out from zero."></noscript><div class="controls"><button class="btn" id="o-again" type="button" hidden>Shuffle again with new numbers</button></div><p class="readout" id="o-readout" role="status"></p></section>` },
+  order: { scripts: ['/assets/js/order.js'], html: () => `<section class="instrument" aria-label="Live computation"><canvas id="order" class="order" role="img" aria-label="Running sums of the same numbers in many orders, fanning out from zero. The line below reports how many different answers resulted."></canvas><noscript><img src="/assets/art-red/order-of-addition-s.webp" alt="Running sums of the same numbers in many orders, fanning out from zero."></noscript><div class="controls"><button class="btn" id="o-again" type="button" hidden>Shuffle again with new numbers</button></div><p class="readout" id="o-readout" role="status"></p></section>` },
   defector: { scripts: ['/assets/js/defector.js'], html: () => partial('defector').trim() },
-  plate: { scripts: [], html: () => `<section class="instrument" aria-label="Live computation"><canvas id="plate" class="plate-c" data-seed="overtone" role="img" aria-label="Nodal lines of a vibrating square plate, slowly changing"></canvas><noscript><img src="/assets/art/vibrating-plate-s.webp" alt="Nodal lines of a vibrating square plate."></noscript><div class="controls"><button class="btn plate-toggle" type="button" aria-pressed="false">Pause</button></div></section>` },
+  plate: { scripts: [], html: () => `<section class="instrument" aria-label="Live computation"><canvas id="plate" class="plate-c" data-seed="overtone" role="img" aria-label="Nodal lines of a vibrating square plate, slowly changing"></canvas><noscript><img src="/assets/art-red/vibrating-plate-s.webp" alt="Nodal lines of a vibrating square plate."></noscript><div class="controls"><button class="btn plate-toggle" type="button" aria-pressed="false">Pause</button></div></section>` },
 };
 function workPages() {
   return works.map((w, n) => {
@@ -64,9 +64,9 @@ function workPages() {
     const related = w.related ? `<p class="t"><a class="mono ul more" href="${w.related[0]}">Related: ${eh(w.related[1])} →</a></p>` : '';
     const body = `<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><h1>${eh(w.title)}</h1><p class="work-detail-meta">${eh(w.kind)} · ${w.year}</p><p class="dek">${eh(w.line)}</p></header></div>
 ${w.live ? LIVE[w.live].html() : ''}${(w.images || []).map(figure).join('\n')}${still}
-<section class="wrap block"><h2>About</h2>${w.about.map((p) => `<p class="t">${eh(p)}</p>`).join('')}${related}</section>
+<div class="paper band-pad"><section class="wrap block"><h2>About</h2>${w.about.map((p) => `<p class="t">${eh(p)}</p>`).join('')}${related}</section>
 ${table}
-<section class="wrap block"><h2>Source and method</h2><p class="t">${eh(w.source)}</p><p class="s2">${eh(w.made)}</p></section>
+<section class="wrap block"><h2>Source and method</h2><p class="t">${eh(w.source)}</p><p class="s2">${eh(w.made)}</p></section></div>
 <nav class="wrap contact-list" aria-label="Next piece"><a href="/design/${next.slug}/"><span class="mono">Next</span><span>${eh(next.title)}</span></a></nav></div>`;
     const description = `${w.line} By Joshua de Freitas: what it shows and how it was made.`;
     return { meta: { path: `/design/${w.slug}/`, title: `${w.title} — Joshua de Freitas`, description, nav: 'design', scripts: w.live ? LIVE[w.live].scripts : [] }, body, file: join(root, 'src/works.json') };
@@ -91,10 +91,12 @@ pages.push(...workPages());
 
 const mailto = email ? `mailto:${email}` : 'mailto:set-SITE_EMAIL@invalid';
 if (!email) console.warn('warning: SITE_EMAIL is not set; the Email link is a placeholder.');
-const nav = (active) => site.nav.map((n) => `<a href="${n.href}"${(n.key === active || (n.key === 'work' && ['software', 'design', 'lab', 'systems'].includes(active))) ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+const nav = (active) => site.nav.map((n) => `<a href="${n.href}"${(n.key === active || (n.key === 'work' && ['design', 'lab', 'systems'].includes(active))) ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
 const more = site.more.map((n) => `<a class="ul" href="${n.href}">${n.label}</a>`).join('');
 const elsewhere = [`<a class="ul" href="${mailto}">Email</a>`, ...site.social.map((s) => `<a class="ul" href="${s.href}" target="_blank" rel="me noopener noreferrer">${s.label} ↗</a>`)].join('');
 
+// Arrows are the pointers of the page: wrap them (in text only) so the stylesheet can colour them.
+const arrows = (h) => h.split(/(<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<[^>]+>)/).map((part, i) => (i % 2 ? part : part.replace(/[←→↓↗]/g, '<span class="ar">$&</span>'))).join('');
 const outputs = new Map();
 const withMail = (b) => b.replace(/\{\{\{mailto\}\}\}/g, mailto).replace(/\{\{\{tools\}\}\}/g, () => renderTools()).replace(/\{\{\{works:(\w+)\}\}\}/g, (_, n) => worksGrid(n));
 for (const { meta, body, file } of pages) {
@@ -111,7 +113,7 @@ for (const { meta, body, file } of pages) {
   } else {
     const mast = fill(partial('masthead'), { nav: nav(meta.nav) });
     const foot = fill(partial('footer'), { elsewhere, more });
-    html = `<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n${head}\n</head>\n<body${meta.path === '/' ? ' class="has-env-hero"' : ''}>\n${meta.progress ? '<div class="progress" id="progress" aria-hidden="true"></div>\n' : ''}${mast}\n<main id="main" tabindex="-1">\n${withMail(body.trim())}\n</main>\n${foot}\n${[...(meta.scripts || [])].map((u) => `<script src="${u}" defer></script>`).join('\n')}\n</body>\n</html>\n`;
+    html = `<!doctype html>\n<html lang="en">\n<head>\n${head}\n</head>\n<body${meta.path === '/' ? ' class="has-env-hero"' : ''}>\n${meta.progress ? '<div class="progress" id="progress" aria-hidden="true"></div>\n' : ''}${mast}\n<main id="main" tabindex="-1">\n${arrows(withMail(body.trim()))}\n</main>\n${arrows(foot)}\n${[...(meta.scripts || [])].map((u) => `<script src="${u}" defer></script>`).join('\n')}\n</body>\n</html>\n`;
   }
   outputs.set(meta.path.endsWith('/') ? meta.path + 'index.html' : meta.path, html);
 }

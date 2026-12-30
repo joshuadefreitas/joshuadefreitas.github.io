@@ -1,26 +1,7 @@
-/* Site behaviour: theme toggle, plate pause control, reading progress, small demos. Everything here is optional:
-   without JavaScript the pages render completely (the figure is drawn once, the theme follows the system). */
+/* Site behaviour: plate pause control, reading progress, small demos. Everything here is optional:
+   without JavaScript the pages render completely (the figure is drawn once). */
 (function () {
   var root = document.documentElement;
-  var btn = document.getElementById('theme');
-  function themeLabel() {
-    if (!btn) return;
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    btn.textContent = next === 'dark' ? 'Dark' : 'Light';
-    btn.setAttribute('aria-label', 'Switch to the ' + next + ' theme');
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', root.dataset.theme === 'dark' ? '#0d0e11' : '#f5f2eb');
-  }
-  if (btn) {
-    themeLabel();
-    btn.addEventListener('click', function () {
-      var n = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = n;
-      try { localStorage.setItem('theme', n); } catch (e) {}
-      themeLabel();
-      window.dispatchEvent(new Event('themechange'));
-    });
-  }
 
   // Hero figure: the Chladni plate, with a pause control (persisted).
   var plate = document.getElementById('plate');

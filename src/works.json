@@ -13,14 +13,14 @@
         "w": 2400,
         "h": 1500,
         "tall": "dependencies-tall",
-        "alt": "Rendered image. Hundreds of thin acid-green arcs and a smaller group of silver ones rise from a long dark base in a hazy concrete hall, reflected in a wet floor.",
+        "alt": "Rendered image. Hundreds of thin blood-red arcs and a smaller group of silver ones rise from a long dark base in a hazy concrete hall, reflected in a wet floor.",
         "caption": "The whole model, seen from the end that holds the tests. Every silver arc stays inside pytest’s own source package; the model records no import from one test file to another."
       },
       {
         "file": "dependencies-detail",
         "w": 2200,
         "h": 1500,
-        "alt": "Rendered close-up. Silver and green arcs spring from a row of small square pins; one pin stands far taller than the rest.",
+        "alt": "Rendered close-up. Silver and red arcs spring from a row of small square pins; one pin stands far taller than the rest.",
         "caption": "The tallest pin marks the file with the most connections, 164 imports. Its arcs meet just behind it."
       }
     ],
@@ -38,7 +38,7 @@
         "One import, from one file to another; taller when the two sit further apart"
       ],
       [
-        "Acid green",
+        "Red",
         "The import crosses a package boundary (437 of them)"
       ],
       [
@@ -47,11 +47,11 @@
       ],
       [
         "Lean",
-        "Green arcs lean away, silver arcs toward you, more when longer"
+        "Red arcs lean away, silver arcs toward you, more when longer"
       ]
     ],
     "about": [
-      "Engineering Workbench reads a repository without running it and records what imports what. The Workbench page draws that record flat. This is the same file, built in three dimensions.",
+      "Engineering Workbench reads a repository without running it and records what imports what. This is that record, built in three dimensions.",
       "Nothing is added for effect: the haze, the light and the concrete are the room; every arc and pin is data."
     ],
     "source": "pytest, November 2026, as read by an early version of Engineering Workbench. A later check attributes about 3% of the imports differently. pytest is open-source software by its own contributors.",
@@ -69,7 +69,7 @@
       "file": "order-of-addition",
       "w": 1600,
       "h": 900,
-      "alt": "A fan of fine grey lines spreading from one point on a black ground, with a single acid-green line and a small histogram at the right edge."
+      "alt": "A fan of fine grey lines spreading from one point on a black ground, with a single blood-red line and a small histogram at the right edge."
     },
     "live": "order",
     "encodes": [
@@ -90,7 +90,7 @@
         "How many orders ended on each answer"
       ],
       [
-        "Acid green",
+        "Red",
         "The order smallest-first"
       ]
     ],
@@ -113,7 +113,7 @@
       "file": "defector",
       "w": 2160,
       "h": 1215,
-      "alt": "Rendered image. A square field of low dark blocks with tall acid-green ones arranged in a symmetric pattern."
+      "alt": "Rendered image. A square field of low dark blocks with tall blood-red ones arranged in a symmetric pattern."
     },
     "live": "defector",
     "encodes": [
@@ -130,7 +130,7 @@
         "Defected last time and still does"
       ],
       [
-        "Acid green",
+        "Red",
         "Has just turned to defection"
       ],
       [
@@ -158,7 +158,7 @@
       "file": "vibrating-plate",
       "w": 1600,
       "h": 900,
-      "alt": "Fine acid-green nodal lines forming symmetrical curved figures on a black ground."
+      "alt": "Fine blood-red nodal lines forming symmetrical curved figures on a black ground."
     },
     "live": "plate",
     "encodes": [
@@ -194,7 +194,7 @@
         "file": "vintages",
         "w": 2160,
         "h": 1215,
-        "alt": "Rendered image. Rows of thin metal ridges, each a slightly different state of one data series, with one ridge in acid green.",
+        "alt": "Rendered image. Rows of thin metal ridges, each a slightly different state of one data series, with one ridge in blood red.",
         "caption": "Each ridge is what the series said at one release. Later ridges revise earlier ones."
       }
     ],
@@ -212,7 +212,7 @@
         "The value for each period"
       ],
       [
-        "Acid green",
+        "Red",
         "One release picked out: what was knowable then"
       ]
     ],
@@ -235,7 +235,7 @@
         "file": "hub",
         "w": 2160,
         "h": 1215,
-        "alt": "Rendered image of a machined metal flange with a ring of hexagonal bolts and drops of water, edged with green light.",
+        "alt": "Rendered image of a machined metal flange with a ring of hexagonal bolts and drops of water, edged with red light.",
         "caption": "Hub. A machined flange with condensation."
       },
       {
@@ -249,7 +249,7 @@
         "file": "fold",
         "w": 1350,
         "h": 1350,
-        "alt": "A twisted ring-like form in polished chrome reflecting white and green light.",
+        "alt": "A twisted ring-like form in polished chrome reflecting white and red light.",
         "caption": "Fold. A torus knot with a rotating section, polished."
       }
     ],

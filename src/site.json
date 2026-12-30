@@ -4,6 +4,21 @@
   "ogImage": "/assets/img/social-card.png",
   "nav": [
     {
+      "label": "Sekiya",
+      "href": "/software/#sekiya",
+      "key": "sekiya"
+    },
+    {
+      "label": "Veceryl",
+      "href": "/design/#veceryl",
+      "key": "veceryl"
+    },
+    {
+      "label": "Software",
+      "href": "/software/",
+      "key": "software"
+    },
+    {
       "label": "Work",
       "href": "/work/",
       "key": "work"
@@ -46,13 +61,5 @@
       "label": "Contact",
       "href": "/contact/"
     }
-  ],
-  "environment": "journey",
-  "compareEnvironments": false,
-  "environments": {
-    "ink": "Living ink",
-    "swarm": "Nocturne",
-    "textile": "Kuro textile",
-    "void": "The void"
-  }
+  ]
 }
