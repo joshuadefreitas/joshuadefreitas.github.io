@@ -32,3 +32,9 @@ npm test
 ```
 
 Before publishing, also run `npm run build:check`, `npm run release:check` and `npm run qa` (browser).
+
+### Editorial essays
+
+Use a new source page under `src/pages/writing/<slug>/index.html`. The usual metadata supports `styles: ["/assets/css/editorial.css"]`, optional page scripts, `nav: "writing"`, and article JSON-LD. Inside the page, use `.editorial-essay`, a `.hero` with the title and deck, and a `.layout` with a labelled contents navigation and an article. The stylesheet is scoped to the editorial wrapper. Keep article-specific interactions in a separate JS file and add tests for their state transitions. The evidence-of-correctness essay is the first example.
+
+The public labels Creative and Essays deliberately retain the established `/design/` and `/writing/` URLs. The old `/software/#sekiya` anchor forwards readers to the dedicated Sekiya page by a normal link; `/work/` remains available for existing links.

@@ -5,13 +5,8 @@
   "nav": [
     {
       "label": "Sekiya",
-      "href": "/software/#sekiya",
+      "href": "/sekiya/",
       "key": "sekiya"
-    },
-    {
-      "label": "Veceryl",
-      "href": "/design/#veceryl",
-      "key": "veceryl"
     },
     {
       "label": "Software",
@@ -19,12 +14,12 @@
       "key": "software"
     },
     {
-      "label": "Work",
-      "href": "/work/",
-      "key": "work"
+      "label": "Creative",
+      "href": "/design/",
+      "key": "design"
     },
     {
-      "label": "Knowledge",
+      "label": "Essays",
       "href": "/writing/",
       "key": "writing"
     },
