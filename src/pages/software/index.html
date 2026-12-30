@@ -1,20 +1,33 @@
-<!--meta {"path":"/software/","title":"Software — Joshua de Freitas","description":"Software, computational experiments and network modelling projects by Joshua de Freitas.","nav":"software"} -->
+<!--meta {"path":"/software/","title":"Software — Joshua de Freitas","description":"Software, computational experiments and network modelling projects by Joshua de Freitas.","nav":"software","scripts":["/assets/js/world-mask.js","/assets/js/palinoir-plate.js","/assets/js/systems-art.js"]} -->
 <div class="wrap">
 <header class="open plain">
-
   <h1>Software</h1>
   <p class="dek">Applications and experiments in computation, from network science to simulation.</p>
+  <p class="legend"><button class="plate-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause the pictures</button></p>
 </header>
-<p id="sekiya" class="more-row"><a class="ul" href="/sekiya/">Sekiya research →</a></p>
+<section class="software-feature" id="palinoir" aria-labelledby="palinoir-title">
+  <div class="software-feature-head"><div><p class="mono">Computational economics &amp; network science</p><h2 id="palinoir-title">Palinoir</h2></div><p class="mono">Native Rust application · In development</p></div>
+  <figure>
+    <div class="sys-art palinoir-plate"><canvas data-art="palinoir-network" role="img" aria-label="A network of seven communities with silver nodes and red pulses propagating outward in shortest-path order from a selected node."></canvas></div>
+    <figcaption class="mono">189 nodes · seven communities · shortest-hop propagation on a seeded illustrative graph.</figcaption>
+  </figure>
+  <div class="software-feature-copy"><p>A laboratory for social and economic networks. Create or import graphs, inspect measures and algorithms, and explore how interventions change a system.</p><p>Designed for repeatable computational experiments, with mathematical descriptions and interactive visual analysis.</p></div>
+</section>
 </div>
-<div class="paper band-pad"><div class="wrap">
-  <div class="rows">
-
-    <div class="row" id="palinoir"><h2>Palinoir<small class="mono st pv">In development</small></h2><p>A native Rust laboratory for social and economic networks: create or import graphs, inspect measures and algorithms, and explore how interventions change a system.</p><span class="mono"></span></div>
-    <a class="row" href="https://joshuadefreitas.github.io/neural-field-study/"><h2>Neural Field Study<small class="mono st">Public · interactive</small></h2><p>A small mathematical toy you can run in the browser: what happens when nearby activity helps and distant activity pushes back.</p><span class="mono">Open ↗</span></a><a class="row" href="/systems/#fadeaway"><h2>Fadeaway<small class="mono st pv">Concept · parked</small></h2><p>A fictional basketball management simulation centred on strategy and uncertainty.</p><span class="mono">Archive →</span></a>
-    <div class="row"><h2>Cascade Field Study<small class="mono st pv">Built, not public yet</small></h2><p>Threshold cascades on a seeded field: does a small shock die out, stay bounded or spread through the system?</p><span class="mono"></span></div>
-    <a class="row" href="/#demos"><h2>Interactive demonstrations<small class="mono st">On the home page</small></h2><p>A forecast range you can test, and Braess’s paradox.</p><span class="mono">Try →</span></a>
+<section class="gal software-gallery" aria-labelledby="projects-h"><div class="wrap">
+  <h2 id="projects-h" class="gal-h mono">Other projects</h2>
+  <div class="gal-grid g3">
+    <article class="sys-card" id="fadeaway"><div class="sys-art"><canvas data-art="fadeaway" role="img" aria-label="A basketball half-court with moving players, observed positions and uncertainty rings"></canvas></div><h3 class="proj-title">Games &amp; Simulation</h3><div class="proj-meta">Fadeaway <small class="mono">· Concept, parked</small></div><p class="sys-p">A fictional basketball management simulation centred on strategy, scouting and uncertainty.</p><p class="mono cap">Illustration: what the defenders believe</p></article>
+    <article class="sys-card" id="mundias"><div class="sys-art"><canvas data-art="mundias" role="img" aria-label="A rotating dot-matrix globe with arcs marking events"></canvas></div><h3 class="proj-title">World Intelligence &amp; Forecasting</h3><div class="proj-meta">Mundias <small class="mono">· Archived</small></div><p class="sys-p">Global events, information networks and forecasting. Making sense of an increasingly interconnected world.</p><p class="mono cap">Illustration: events on a globe. Coastline: Natural Earth (public domain)</p></article>
+    <article class="sys-card" id="ghalvera"><div class="sys-art"><canvas data-art="ghalvera" role="img" aria-label="Connected nodes, packets and a sweeping scan"></canvas></div><h3 class="proj-title">Security &amp; Systems Engineering</h3><div class="proj-meta">Ghalvera <small class="mono">· Archived</small></div><p class="sys-p">Software security, systems engineering and the reliability of increasingly autonomous computing environments.</p><p class="mono cap">Illustration: connected systems</p></article>
   </div>
-  <p class="note">Earlier projects and tools are in the <a class="ul" href="/systems/">archive</a>. See also the <a class="ul" href="/tools/">lab and technology</a>.</p>
-</div>
-</div>
+</div></section>
+<div class="paper band-pad"><div class="wrap">
+  <h2 class="gal-h mono">Computational studies and tools</h2>
+  <div class="rows">
+    <a class="row" href="https://joshuadefreitas.github.io/neural-field-study/"><h3>Neural Field Study<small class="mono st">Public · interactive</small></h3><p>What happens when nearby activity helps and distant activity pushes back.</p><span class="mono">Open ↗</span></a>
+    <div class="row"><h3>Cascade Field Study<small class="mono st pv">Built, not public yet</small></h3><p>Threshold cascades on a seeded field: does a small shock die out, stay bounded or spread?</p><span></span></div>
+    <a class="row" href="/#demos"><h3>Interactive demonstrations</h3><p>A forecast range you can test, and Braess’s paradox.</p><span class="mono">Try →</span></a>
+  </div>
+  <p id="sekiya" class="note"><a class="ul" href="/sekiya/">Sekiya research</a> · Earlier software and tools are in the <a class="ul" href="/systems/">archive</a>. See also the <a class="ul" href="/tools/">lab and technology</a>.</p>
+</div></div>

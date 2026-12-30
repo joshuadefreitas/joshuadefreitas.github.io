@@ -204,7 +204,7 @@
     return { frame: function (dt) { var k = dt / 33; t += k; sweep += .018 * k; pk.forEach(function (p) { p.p += p.s * k; if (p.p > 1) { p.p = 0; p.l = (R() * links.length) | 0; } }); draw(); }, fps: 30 };
   }
 
-  var ARTISTS = { sekiya: sekiya, lathilda: lathilda, palinoir: palinoir, mundias: mundias, veceryl: veceryl, fadeaway: fadeaway, ghalvera: ghalvera };
+  var ARTISTS = { 'palinoir-network': window.PalinoirPlate && window.PalinoirPlate.artist, sekiya: sekiya, lathilda: lathilda, palinoir: palinoir, mundias: mundias, veceryl: veceryl, fadeaway: fadeaway, ghalvera: ghalvera };
 
   /* ---------- runtime: static first; build lazily; animate only when visible; judge cost per card, not for the page ---------- */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, paused = false, stopped = false, scale = 1, cards = [], fpsCap = 30, io = null;
