@@ -124,3 +124,14 @@
   addEventListener('resize', draw);
   draw(); if (document.fonts) document.fonts.ready.then(draw);
 })();
+(function () {
+  var band = document.querySelector('[data-ticker]');
+  if (!band) return;
+  var button = band.querySelector('button');
+  button.addEventListener('click', function () {
+    var paused = band.classList.toggle('paused');
+    button.setAttribute('aria-pressed', String(paused));
+    button.textContent = paused ? 'Play' : 'Pause';
+  });
+})();
+

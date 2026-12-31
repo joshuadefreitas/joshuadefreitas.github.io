@@ -84,3 +84,19 @@
 .editorial-essay .ar{color:inherit}
 .editorial-essay .panel .controls{position:static}
 @media (max-width:500px){.editorial-essay .stats{grid-template-columns:1fr}.editorial-essay h1{font-size:clamp(42px,11vw,54px)}}
+/* One essay format: dark title, white reading pane, contents on the left. */
+.paper .editorial-essay{--muted:#55595f;--line:#dcdee1;--red:#9e0b14;--panel:#f4f4f5}
+.paper .editorial-essay p,.paper .editorial-essay article>p:first-child{color:#1d1f23}
+.paper .editorial-essay th{background:#f0f0f2}
+.paper .editorial-essay pre{color:#141416}
+.paper .editorial-essay .panel{background:#f7f7f8}
+.paper .editorial-essay .pass{color:#1f5c31}
+.paper .editorial-essay .fail{color:#9e0b14}
+.paper .editorial-essay .stack div{background:#f0f0f2;color:#1d1f23;border-color:#c8cacf}
+.paper .editorial-essay .graph div,.paper .editorial-essay .controls label{border-color:#8b9096}
+.editorial-essay .layout{padding-bottom:clamp(56px,7vw,104px)}
+.editorial-essay article>h2:first-child,.editorial-essay .prose-block:first-child h2{margin-top:0;border-top:0;padding-top:0}
+.editorial-essay .forecast-demo{font-family:var(--sans)}
+.editorial-essay .sidenote{float:none;display:block;width:auto;margin:.6em 0 1em;padding:8px 0 8px 14px;border-left:1px solid var(--line);font:13.5px/1.5 var(--sans);color:var(--muted)}
+.editorial-essay .eq{margin:1.6em 0;padding:18px 0;border-block:1px solid var(--line);text-align:center;font:italic 300 clamp(24px,3vw,34px)/1.2 var(--serif)}
+.editorial-essay .sources li{margin-bottom:10px;font-size:15px;color:var(--muted)}
