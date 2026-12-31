@@ -12,7 +12,7 @@
   --accent:#c4141f; --accent-text:#f4525a; --accent-bright:#ff4650; --accent-deep:#96101a; --silver:#c3c9d1; --glass:#08080a; --panel:rgba(18,19,22,.86);
   --cobalt:#e8eaed; --cobalt-soft:rgba(232,234,237,.34); --arc-i:rgba(232,234,237,.18);
   --serif:"Newsreader",ui-serif,Georgia,"Times New Roman",serif; --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --gut:clamp(20px,5vw,56px); --max:1240px; --measure:38rem;
+  --gut:clamp(20px,5vw,56px); --max:clamp(1240px,80vw,1900px); --measure:38rem;
   --t-1:clamp(16px,.9vw + 11px,17px); --t0:clamp(18px,.55vw + 15.5px,21px); --t1:clamp(22px,1vw + 18px,28px); --t2:clamp(28px,2vw + 20px,44px); --t3:clamp(38px,4vw + 18px,76px); --t4:clamp(44px,6.4vw,100px); --t5:clamp(52px,10.5vw,156px);
 }
 

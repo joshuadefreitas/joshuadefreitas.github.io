@@ -3,11 +3,10 @@
 .opening-field{position:relative;isolation:isolate;overflow:hidden}
 #field,#field-far{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 body{overflow-x:clip}
-.wrap{max-width:1440px}
+.wrap{max-width:clamp(1440px,80vw,1900px)}
 ::selection{background:#d7dade;color:#08080a}
 
 .mast{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--rule)}
-.mast::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:6px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--rule2) 0 1px,transparent 1px 9px) 0 0/100% 3px no-repeat,repeating-linear-gradient(90deg,var(--silver) 0 1px,transparent 1px 90px) 0 0/100% 6px no-repeat}
 .wordmark{font:300 24px/1 var(--serif)}
 .mast nav a{font-weight:400}
 
@@ -217,3 +216,34 @@ main .contact-list>a{padding:22px 0;line-height:1.4}
 /* without scripts the road diagram keeps its weight and its red shortcut */
 .road .edge{stroke-width:5}
 @media (min-width:761px) and (max-width:1000px){main .work-links>a{grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) 6.5rem}}
+
+/* Software: one live flagship plate, followed by the existing cinematic gallery. */
+.software-feature{padding:clamp(36px,6vw,76px) 0}
+.software-feature-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.software-feature-head h2{font-size:clamp(49px,7vw,100px);line-height:1;margin-top:12px}
+.software-feature .palinoir-plate{aspect-ratio:16/9}
+.software-feature figcaption{padding:12px 0}
+.software-feature-copy{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);padding-top:16px}
+.software-feature-copy p{font:400 clamp(19px,1.8vw,25px)/1.45 var(--serif);max-width:29em;color:var(--ink2)}
+.software-gallery{background:var(--bg);color:var(--ink)}
+.software-gallery .sys-card .proj-meta small{display:inline}
+@media(max-width:700px){.software-feature-copy{grid-template-columns:1fr;gap:12px}.software-feature .palinoir-plate{aspect-ratio:4/3}}
+
+/* Preserve the complete horizontal ink composition on all screens. */
+.ink-dragon-plate .frame{aspect-ratio:1672/941;max-height:none;background:#fff}
+.ink-dragon-plate img{object-fit:contain;filter:none}
+.ink-dragon-plate .frame::after{display:none}
+.ticker{display:flex;align-items:stretch;background:var(--bg);border-block:1px solid var(--rule)}
+.ticker-run{flex:1;display:flex;overflow:hidden;min-width:0}
+.ticker-group{flex:none;min-width:100%;display:flex;justify-content:space-around;align-items:center;margin:0;font:12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.ticker-group span{display:flex;align-items:center;gap:28px;padding-left:28px}
+.ticker-group span::after{content:"";width:5px;height:5px;background:var(--accent)}
+.ticker-pause{flex:none;min-width:72px;min-height:44px;border:0;border-left:1px solid var(--rule);background:none;font:11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.ticker-group{animation:ticker 36s linear infinite}
+.ticker:hover .ticker-group,.ticker.paused .ticker-group{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-100%)}}}
+@media (prefers-reduced-motion:reduce){.ticker-group{flex:1;min-width:0;flex-wrap:wrap;white-space:normal;padding-block:10px;row-gap:6px}.ticker-group[aria-hidden],.ticker-pause{display:none}}
+.software-home .software-feature{padding:clamp(20px,3vw,36px) 0 clamp(36px,5vw,64px)}
+.software-home .software-feature-head h3{font:300 clamp(44px,6vw,86px)/1 var(--serif);margin-top:12px}
+.software-home .gal-grid{margin-bottom:clamp(28px,4vw,48px)}
+

@@ -62,7 +62,7 @@ function workPages() {
     const still = w.live && w.poster && w.slug === 'defector' ? figure({ ...w.poster, caption: 'The same model after 128 generations on a larger grid, rendered. Height and colour mark cells that have just switched.' }, 1) : '';
     const table = w.encodes.length ? `<section class="wrap block"><h2>What it encodes</h2><div class="scroll" role="region" aria-label="Table: what the picture encodes" tabindex="0"><table class="checked"><tr><th>In the picture</th><th>Meaning</th></tr>${w.encodes.map(([a, b]) => `<tr><td>${eh(a)}</td><td>${eh(b)}</td></tr>`).join('')}</table></div></section>` : '';
     const related = w.related ? `<p class="t"><a class="mono ul more" href="${w.related[0]}">Related: ${eh(w.related[1])} →</a></p>` : '';
-    const body = `<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Design</a><h1>${eh(w.title)}</h1><p class="work-detail-meta">${eh(w.kind)} · ${w.year}</p><p class="dek">${eh(w.line)}</p></header></div>
+    const body = `<div class="stage"><div class="wrap"><header class="open plain"><a class="back mono" href="/design/">← Creative</a><h1>${eh(w.title)}</h1><p class="work-detail-meta">${eh(w.kind)} · ${w.year}</p><p class="dek">${eh(w.line)}</p></header></div>
 ${w.live ? LIVE[w.live].html() : ''}${(w.images || []).map(figure).join('\n')}${still}
 <div class="paper band-pad"><section class="wrap block"><h2>About</h2>${w.about.map((p) => `<p class="t">${eh(p)}</p>`).join('')}${related}</section>
 ${table}
@@ -91,7 +91,7 @@ pages.push(...workPages());
 
 const mailto = email ? `mailto:${email}` : 'mailto:set-SITE_EMAIL@invalid';
 if (!email) console.warn('warning: SITE_EMAIL is not set; the Email link is a placeholder.');
-const nav = (active) => site.nav.map((n) => `<a href="${n.href}"${(n.key === active || (n.key === 'work' && ['design', 'lab', 'systems'].includes(active))) ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+const nav = (active) => site.nav.map((n) => `<a href="${n.href}"${(n.key === active || (n.key === 'software' && active === 'systems') || (n.key === 'about' && active === 'lab')) ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
 const more = site.more.map((n) => `<a class="ul" href="${n.href}">${n.label}</a>`).join('');
 const elsewhere = [`<a class="ul" href="${mailto}">Email</a>`, ...site.social.map((s) => `<a class="ul" href="${s.href}" target="_blank" rel="me noopener noreferrer">${s.label} ↗</a>`)].join('');
 
@@ -104,6 +104,7 @@ for (const { meta, body, file } of pages) {
   const canonical = site.url + (meta.stub || meta.path);
   const jsonld = (meta.jsonld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
   const head = fill(partial('head'), {
+    styles: (meta.styles || []).map((u) => `<link rel="stylesheet" href="${attr(u)}">`).join("\n"),
     title: meta.title, description: meta.description, canonical, ogTitle: meta.ogTitle || meta.title, ogType: meta.ogType || 'website',
     ogImage: site.url + (meta.ogImage || site.ogImage), italic: meta.italic ? '<link rel="preload" href="/assets/fonts/newsreader-italic-var.woff2" as="font" type="font/woff2" crossorigin>' : '', robots: meta.noindex ? '<meta name="robots" content="noindex">\n' : '', jsonld,
   });

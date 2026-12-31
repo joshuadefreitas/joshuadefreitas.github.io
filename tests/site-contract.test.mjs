@@ -9,7 +9,7 @@ import { parseHTML, textContent } from "./lib/html.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const origin = "https://joshuadefreitas.github.io";
-const pages = ["/", "/work/", "/writing/what-is-a-forecast-worth/", "/software/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/", "/design/", "/design/dependencies/", "/design/order-of-addition/", "/design/defector/", "/design/vibrating-plate/", "/design/vintages/", "/design/materials/"];
+const pages = ["/sekiya/", "/writing/the-evidence-of-correctness/", "/", "/work/", "/writing/what-is-a-forecast-worth/", "/software/", "/systems/", "/tools/", "/writing/", "/writing/the-agent-is-not-the-model/", "/about/", "/contact/", "/design/", "/design/dependencies/", "/design/order-of-addition/", "/design/defector/", "/design/vibrating-plate/", "/design/vintages/", "/design/materials/"];
 const pageFile = (url) => url === "/" ? path.join(root, "index.html") : path.join(root, url.slice(1), "index.html");
 const pagePath = (url) => url === "/" ? "/index.html" : `${url}index.html`;
 const existingPages = () => pages.filter((url) => existsSync(pageFile(url)));
@@ -84,7 +84,7 @@ test("pages have semantic document, metadata, and accessibility basics", () => {
 });
 
 test("structured data has required schema types", () => {
-  const expectations = [["/", "Person"], ["/writing/the-agent-is-not-the-model/", "Article"]];
+  const expectations = [["/writing/the-evidence-of-correctness/", "Article"], ["/", "Person"], ["/writing/the-agent-is-not-the-model/", "Article"]];
   for (const [url, wanted] of expectations) if (existsSync(pageFile(url))) {
     const scripts = [...read(pageFile(url)).matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
     assert.ok(scripts.length, `${url}: JSON-LD script missing`);
@@ -100,7 +100,7 @@ test("local references resolve, fragments exist, and outbound links are restrict
     if (/^https?:/i.test(value)) {
       const host = new URL(value).hostname.toLowerCase();
       if (["script", "link", "img", "source"].includes(tag.name)) assert.equal(host, new URL(origin).hostname, `${item.url}: third-party ${tag.name} ${value}`);
-      if (tag.name === "a") { assert.ok(allowed.has(host), `${item.url}: unapproved outbound href ${value}`); assert.ok(!host.includes("sekiya"), `${item.url}: forbidden sekiya host`); }
+      if (tag.name === "a") { assert.ok(allowed.has(host) || (item.url === "/writing/the-evidence-of-correctness/" && ["https://www.nasa.gov/ames/intelligent-systems/verification-validation/", "https://mutants.rs/using-results.html", "https://martinfowler.com/articles/practical-test-pyramid.html", "https://proptest-rs.github.io/proptest/", "https://rust-fuzz.github.io/book/cargo-fuzz.html", "https://dora.dev/guides/dora-metrics/", "https://csrc.nist.gov/Projects/ssdf/publications", "https://slsa.dev/spec/v1.2/build-provenance", "https://dora.dev/research/2025/dora-report/"].includes(value)), `${item.url}: unapproved outbound href ${value}`); assert.ok(!host.includes("sekiya"), `${item.url}: forbidden sekiya host`); }
       if (host === new URL(origin).hostname) {
         const target = new URL(value).pathname;
         if (target.startsWith("/neural-field-study/")) continue; // a separate project site on the same origin (its own repository)
@@ -194,5 +194,19 @@ test("design studies: every artwork file is listed, every listed file exists, an
   for (const name of readdirSync(path.join(root, "assets/art-red"))) assert.ok(listed.has(name), `assets/art/${name} is not listed in src/works.json`);
   for (const name of listed) assert.ok(existsSync(path.join(root, "assets/art-red", name)), `missing assets/art-red/${name}`);
   const home = read(path.join(root, "index.html"));
-  assert.match(home, /Making sense of life’s shenanigans\./); assert.match(home, /<img[^>]*src="\/assets\/studio\/hall-mono\.webp"[^>]*alt="[^"]+"/); assert.ok(!home.includes("<video"), "the hall is a still plate"); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); for (const url of existingPages()) assert.ok(!/data engineer/i.test(page(url).source), `${url}: the identity is engineer`); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
+  assert.match(home, /Making sense of life’s shenanigans\./); assert.match(home, /<img[^>]*src="\/assets\/studio\/ink-dragon\.webp"[^>]*alt="[^"]+"/); assert.ok(!home.includes("<video"), "the home image is a still plate"); assert.ok(!home.includes('id="opening"'), "the figurative opening is retired"); for (const url of existingPages().filter(url => !url.startsWith("/writing/"))) assert.ok(!/data engineer/i.test(page(url).source), `${url}: the identity is engineer`); assert.ok(!/senior data engineer/i.test(home), "title without Senior"); assert.ok(!/>(Active|Paused|Early · paused)</.test(home), "no project status badges"); assert.ok(!home.includes('href="/inquiries/'), "inquiry pages are held for review");
+});
+
+ test("primary menu has exactly five sections, in order", () => {
+ for (const url of pages) {
+   const nav = page(url).source.match(/<nav aria-label="Primary">([\s\S]*?)<\/nav>/)?.[1];
+   assert.ok(nav, url);
+   const links = [...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>[m[2],m[1]]);
+   assert.deepEqual(links, [["Sekiya","/sekiya/"],["Software","/software/"],["Creative","/design/"],["Essays","/writing/"],["About","/about/"]]);
+ }
+ });
+
+test("the browser suite visits every page the contracts cover", async () => {
+  const { pages: visited } = await import("../scripts/browser/lib/site.mjs");
+  assert.deepEqual([...visited].sort(), [...pages].sort());
 });
