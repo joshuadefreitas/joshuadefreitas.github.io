@@ -229,3 +229,8 @@ main .contact-list>a{padding:22px 0;line-height:1.4}
 .software-gallery{background:var(--bg);color:var(--ink)}
 .software-gallery .sys-card .proj-meta small{display:inline}
 @media(max-width:700px){.software-feature-copy{grid-template-columns:1fr;gap:12px}.software-feature .palinoir-plate{aspect-ratio:4/3}}
+
+/* Preserve the complete horizontal ink composition on all screens. */
+.ink-dragon-plate .frame{aspect-ratio:1672/941;max-height:none;background:#fff}
+.ink-dragon-plate img{object-fit:contain;filter:none}
+.ink-dragon-plate .frame::after{display:none}
