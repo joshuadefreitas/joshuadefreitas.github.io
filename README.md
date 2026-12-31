@@ -72,3 +72,9 @@ At the implementation commit, all 25 Node tests, the build consistency check (wi
 
 Still open: review on real Safari and iPhone; editorial and technical review of the essay (it is listed and would be published by a merge); measured performance on real hardware; the Observatory and database elements named for the Sekiya section are not on that page yet.
 
+
+### Changes after first review — 31 December 2026
+
+Requested by Joshua and seen on the private preview: a running ticker under the homepage artwork; all three essays share one format (dark title, white reading pane, contents on the left); the homepage software list is replaced by the animated project pictures; the content column widens on large screens; the ruler line under the header is removed.
+
+Open: an insignia, avatar and more identity for the Sekiya research site (art direction: Infinity).

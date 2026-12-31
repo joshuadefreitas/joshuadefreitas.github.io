@@ -7,7 +7,6 @@ body{overflow-x:clip}
 ::selection{background:#d7dade;color:#08080a}
 
 .mast{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--rule)}
-.mast::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:6px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--rule2) 0 1px,transparent 1px 9px) 0 0/100% 3px no-repeat,repeating-linear-gradient(90deg,var(--silver) 0 1px,transparent 1px 90px) 0 0/100% 6px no-repeat}
 .wordmark{font:300 24px/1 var(--serif)}
 .mast nav a{font-weight:400}
 
