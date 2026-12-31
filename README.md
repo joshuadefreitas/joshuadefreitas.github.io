@@ -60,3 +60,15 @@ At the implementation commit, all 25 Node tests, the build consistency check (wi
 3. Review desktop and mobile layouts, navigation, legacy URLs, animations, reduced motion, accessibility, and the interactive essay. Preserve the approved visual identity and actual project statuses.
 4. Use the existing authorized UAT workflow for a stable, reachable review link. A localhost URL is not a remote UAT link. No new hosting service is required for the handoff.
 5. Present the review results and obtain acceptance before merging or publishing.
+
+### Independent verification — 31 December 2026 (Claude)
+
+- Confirmed at the handover commit: 25 static tests, build check, release gate.
+- The browser suite did not visit `/sekiya/`, `/writing/the-evidence-of-correctness/`, `/work/` or `/writing/what-is-a-forecast-worth/`. All pages are now covered, a static test keeps the two page lists equal, and the reduced-motion check includes Software and Sekiya.
+- With the new coverage the essay's checkboxes failed the touch check; their labels are now at least 44px high.
+- After the fixes: 26 static tests and all browser scenarios pass. Warnings: inline citation markers and the bare checkboxes are small; homepage p95 frame time 33ms under software rendering.
+- No page removed and no element id lost compared with `main`. External reference links answered (LinkedIn refuses automated checks).
+- Private preview (tailnet only): http://winreaper.taild9f98c.ts.net:8760/
+
+Still open: review on real Safari and iPhone; editorial and technical review of the essay (it is listed and would be published by a merge); measured performance on real hardware; the Observatory and database elements named for the Sekiya section are not on that page yet.
+
