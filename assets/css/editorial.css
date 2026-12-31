@@ -33,7 +33,7 @@
 .editorial-essay .panel h3{font:normal 30px/1.2 var(--serif);letter-spacing:-.03em;margin:8px 0 18px}
 .editorial-essay .panel p{font-size:14px}
 .editorial-essay .controls{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
-.editorial-essay .controls label{display:flex;gap:8px;align-items:center;border:1px solid #49494b;padding:9px 13px}
+.editorial-essay .controls label{display:flex;gap:8px;align-items:center;border:1px solid #49494b;padding:9px 13px;min-height:44px;box-sizing:border-box}
 .editorial-essay .controls input{accent-color:#c53043}
 .editorial-essay .pass{color:#d8e6d9}
 .editorial-essay .fail{color:#ff8795}

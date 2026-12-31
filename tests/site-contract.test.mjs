@@ -205,3 +205,8 @@ test("design studies: every artwork file is listed, every listed file exists, an
    assert.deepEqual(links, [["Sekiya","/sekiya/"],["Software","/software/"],["Creative","/design/"],["Essays","/writing/"],["About","/about/"]]);
  }
  });
+
+test("the browser suite visits every page the contracts cover", async () => {
+  const { pages: visited } = await import("../scripts/browser/lib/site.mjs");
+  assert.deepEqual([...visited].sort(), [...pages].sort());
+});
