@@ -3,7 +3,7 @@
 .opening-field{position:relative;isolation:isolate;overflow:hidden}
 #field,#field-far{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 body{overflow-x:clip}
-.wrap{max-width:1440px}
+.wrap{max-width:clamp(1440px,80vw,1900px)}
 ::selection{background:#d7dade;color:#08080a}
 
 .mast{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--rule)}
@@ -244,4 +244,7 @@ main .contact-list>a{padding:22px 0;line-height:1.4}
 .ticker:hover .ticker-group,.ticker.paused .ticker-group{animation-play-state:paused}
 @keyframes ticker{to{transform:translateX(-100%)}}}
 @media (prefers-reduced-motion:reduce){.ticker-group{flex:1;min-width:0;flex-wrap:wrap;white-space:normal;padding-block:10px;row-gap:6px}.ticker-group[aria-hidden],.ticker-pause{display:none}}
+.software-home .software-feature{padding:clamp(20px,3vw,36px) 0 clamp(36px,5vw,64px)}
+.software-home .software-feature-head h3{font:300 clamp(44px,6vw,86px)/1 var(--serif);margin-top:12px}
+.software-home .gal-grid{margin-bottom:clamp(28px,4vw,48px)}
 

@@ -85,15 +85,20 @@
   <p class="sub-head">Design studies, made with code. Colours are adjusted from the original renders.</p>
   <ul class="works"><li class="w12"><a href="/design/dependencies/"><div class="pic"><img src="/assets/art-red/dependencies-wide-s.webp" srcset="/assets/art-red/dependencies-wide-s.webp 900w, /assets/art-red/dependencies-wide.webp 2400w" sizes="100vw" width="2400" height="1500" alt="Rendered image. Hundreds of thin blood-red arcs and a smaller group of silver ones rise from a long dark base in a hazy concrete hall, reflected in a wet floor." loading="lazy" decoding="async"></div><div class="meta"><h3>Dependencies</h3><span>Rendered</span><p>852 imports an early version of Workbench recorded between 206 files of pytest, built as a structure you could walk past.</p></div></a></li><li class="w6"><a href="/design/order-of-addition/"><div class="pic"><img src="/assets/art-red/order-of-addition-s.webp" srcset="/assets/art-red/order-of-addition-s.webp 900w, /assets/art-red/order-of-addition.webp 1600w" sizes="(max-width:880px) 100vw, 50vw" width="1600" height="900" alt="A fan of fine grey lines spreading from one point on a black ground, with a single blood-red line and a small histogram at the right edge." loading="lazy" decoding="async"></div><div class="meta"><h3>Order of addition</h3><span>Live computation</span><p>The same numbers, added in 220 different orders, do not give the same answer.</p></div></a></li><li class="w6"><a href="/design/defector/"><div class="pic"><img src="/assets/art-red/defector-s.webp" srcset="/assets/art-red/defector-s.webp 900w, /assets/art-red/defector.webp 2160w" sizes="(max-width:880px) 100vw, 50vw" width="2160" height="1215" alt="Rendered image. A square field of low dark blocks with tall blood-red ones arranged in a symmetric pattern." loading="lazy" decoding="async"></div><div class="meta"><h3>One defector</h3><span>Playable model</span><p>A grid of players, one of whom stops cooperating.</p></div></a></li></ul>
 </div></section>
-<section class="band house paper" id="software" aria-labelledby="soft-h"><div class="wrap">
-  <div class="band-head"><h2 id="soft-h">Software.</h2><p>Software now grows out of real problems, most of them Sekiya’s.</p></div>
-  <div class="rows">
-    <div class="row"><h3>Palinoir<small class="st pv">In development</small></h3><p>Computational economics and network modelling.</p><span></span></div>
-    <a class="row" href="/sekiya/"><h3>Research technology<small class="st">For Sekiya</small></h3><p>Tamper-evident records, data pipelines and simulations.</p><span class="go">Read <span class="ar">→</span></span></a>
-    <a class="row" href="#demos"><h3>Interactive demonstrations<small class="st">On this page</small></h3><p>A forecast range you can test, and Braess’s paradox: a new road that slows everyone down.</p><span class="go">Try <span class="ar">↓</span></span></a>
-    <a class="row" href="/writing/what-is-a-forecast-worth/"><h3>Statistics you can handle<small class="st">Lesson in draft</small></h3><p>Why a more accurate forecast can lead to a more expensive decision.</p><span class="go">Open <span class="ar">→</span></span></a>
-    <a class="row" href="https://joshuadefreitas.github.io/neural-field-study/"><h3>Neural Field Study<small class="st">Public · interactive</small></h3><p>A small mathematical toy you can run in the browser: what happens when nearby activity helps and distant activity pushes back.</p><span class="go">Open <span class="ar">↗</span></span></a>
-    <div class="row"><h3>Cascade Field Study<small class="st pv">Built, not public yet</small></h3><p>Threshold cascades on a seeded field: does a small shock die out, stay bounded or spread through the system?</p><span></span></div>
+<section class="band house software-home" id="software" aria-labelledby="soft-h"><div class="wrap">
+  <div class="band-head"><h2 id="soft-h">Software.</h2><p>Applications and experiments in computation, from network science to simulation.</p></div>
+  <p class="legend"><button class="plate-toggle" id="gallery-toggle" type="button" aria-pressed="false">Pause the pictures</button></p>
+  <div class="software-feature">
+  <div class="software-feature-head"><div><p class="mono">Computational economics &amp; network science</p><h3>Palinoir</h3></div><p class="mono">Native Rust application · In development</p></div>
+  <figure>
+    <div class="sys-art palinoir-plate"><canvas data-art="palinoir-network" role="img" aria-label="A network of seven communities with silver nodes and red pulses propagating outward in shortest-path order from a selected node."></canvas></div>
+    <figcaption class="mono">189 nodes · seven communities · shortest-hop propagation on a seeded illustrative graph.</figcaption>
+  </figure>
+  </div>
+  <div class="gal-grid g3">
+    <article class="sys-card"><div class="sys-art"><canvas data-art="fadeaway" role="img" aria-label="A basketball half-court with moving players, observed positions and uncertainty rings"></canvas></div><h3 class="proj-title">Games &amp; Simulation</h3><div class="proj-meta">Fadeaway <small class="mono">· Concept, parked</small></div><p class="sys-p">A fictional basketball management simulation centred on strategy, scouting and uncertainty.</p><p class="mono cap">Illustration: what the defenders believe</p></article>
+    <article class="sys-card"><div class="sys-art"><canvas data-art="mundias" role="img" aria-label="A rotating dot-matrix globe with arcs marking events"></canvas></div><h3 class="proj-title">World Intelligence &amp; Forecasting</h3><div class="proj-meta">Mundias <small class="mono">· Archived</small></div><p class="sys-p">Global events, information networks and forecasting. Making sense of an increasingly interconnected world.</p><p class="mono cap">Illustration: events on a globe. Coastline: Natural Earth (public domain)</p></article>
+    <article class="sys-card"><div class="sys-art"><canvas data-art="ghalvera" role="img" aria-label="Connected nodes, packets and a sweeping scan"></canvas></div><h3 class="proj-title">Security &amp; Systems Engineering</h3><div class="proj-meta">Ghalvera <small class="mono">· Archived</small></div><p class="sys-p">Software security, systems engineering and the reliability of increasingly autonomous computing environments.</p><p class="mono cap">Illustration: connected systems</p></article>
   </div>
   <p class="acts"><a href="/software/">All software</a><a href="/systems/">Earlier tools</a></p>
 </div></section>
@@ -175,5 +180,8 @@
 <script src="/assets/js/field.js" defer></script>
 <script src="/assets/js/home.js" defer></script>
 <script src="/assets/js/braess.js" defer></script>
+<script src="/assets/js/world-mask.js" defer></script>
+<script src="/assets/js/palinoir-plate.js" defer></script>
+<script src="/assets/js/systems-art.js" defer></script>
 </body>
 </html>
