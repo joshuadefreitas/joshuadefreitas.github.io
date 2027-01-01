@@ -122,7 +122,8 @@ test("banned claims and hosts are absent from built HTML", () => {
   const forbiddenWords = [/\bEY\b/];
   const forbidden = ["solicitation", "consulting", "Ernst", "canonical repository", "canonical copy", "sekiyalab", "Designed and implemented ·", "more seriously than", "lathilda.research"];
   for (const item of existingPages().map(page)) {
-    for (const phrase of forbidden) assert.ok(!item.source.toLowerCase().includes(phrase.toLowerCase()), `${item.url}: forbidden string ${phrase}`);
+    // The About biography says the founder works in consulting (approved 1 January 2027). No employer is named anywhere.
+    for (const phrase of forbidden.filter((p) => !(p === "consulting" && item.url === "/about/"))) assert.ok(!item.source.toLowerCase().includes(phrase.toLowerCase()), `${item.url}: forbidden string ${phrase}`);
     for (const word of forbiddenWords) assert.ok(!word.test(item.source), `${item.url}: forbidden word ${word}`);
   }
 });
